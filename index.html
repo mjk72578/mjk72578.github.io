@@ -39,6 +39,11 @@
   .btn.solid{background:var(--gold);color:#101827;border-color:var(--gold)}
   .btn:hover,.btn:focus{filter:brightness(1.12);transform:translateY(-1px)}
   .btn.active{background:var(--gold);color:#101827}
+  .ebook-banner{margin:1.4rem 0 .4rem;border:1px solid var(--gold);background:var(--card2);border-radius:8px;padding:1.2rem 1.3rem}
+  .ebook-banner .eyebrow{color:var(--gold)}
+  .ebook-banner h2{margin:.35rem 0 .5rem;text-transform:none;letter-spacing:.02em;font-size:1.35rem}
+  .ebook-banner p{color:var(--text);margin:.45rem 0}
+  .ebook-banner .stores{color:var(--muted);font-size:.98rem}
   section{padding:2.2rem 0}
   h2{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:1.15rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text);margin-bottom:.35rem}
   .section-note{color:var(--muted);font-size:.98rem;margin-bottom:1.2rem;max-width:68ch}
@@ -83,7 +88,7 @@
 <body>
 <header>
   <div class="brand">MILES KIMMONS <span>· KDI BOOKS</span></div>
-  <nav><a href="#audiobook">Listen</a><a href="#updates">Updates</a><a href="#books">Books</a><a href="#newspaper">Newspaper</a><a href="#causes">Causes</a><a href="#ideas">Ideas</a><a href="#friends">Mile's Friends</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#ebooks">Ebooks</a><a href="#audiobook">Listen</a><a href="#updates">Updates</a><a href="#books">Books</a><a href="#newspaper">Newspaper</a><a href="#causes">Causes</a><a href="#ideas">Ideas</a><a href="#friends">Mile's Friends</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main class="wrap">
@@ -106,6 +111,17 @@
       <figcaption>Miles with his books</figcaption>
     </figure>
   </div>
+
+  <section class="ebook-banner" id="ebooks" aria-label="Ebook announcement">
+    <p class="eyebrow">New — now in ebook</p>
+    <h2><em>The Smoke of Edom</em> and <em>Pergamum Forgotten</em> are published as ebooks.</h2>
+    <p>Both ebooks were published on December 9, 2026, at <strong>$6.99</strong> each.</p>
+    <p class="stores"><em>Pergamum Forgotten</em> is already live at Barnes &amp; Noble, Smashwords, Vivlio, Tolino, BorrowBox, and Gardners, with more stores still rolling out. <em>The Smoke of Edom</em> is rolling out now. Each link below finds your store as it goes live.</p>
+    <div class="btnrow">
+      <a class="btn solid" href="https://books2read.com/u/6Qyg7x" target="_blank" rel="noopener">Get <em>Pergamum Forgotten</em> — Ebook $6.99</a>
+      <a class="btn solid" href="https://books2read.com/u/QZ2WQd" target="_blank" rel="noopener">Get <em>The Smoke of Edom</em> — Ebook $6.99</a>
+    </div>
+  </section>
 
   <section id="audiobook">
     <h2>Listen — Coast to Coast with the Armadillo</h2>
