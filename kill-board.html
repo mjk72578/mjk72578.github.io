@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scam Kill Board — Public Edition | Miles Kimmons · KDI Books</title>
+<meta name="description" content="Public record of phishing and smishing lures caught, reported, and confirmed dead. Sanitized edition: live lure addresses withheld, dead domains defanged.">
+<style>
+  :root{
+    --bg:#0e1626; --bg2:#131f33; --card:#182640; --card2:#1d2c47;
+    --line:#2c3a55; --text:#e9e6dc; --muted:#aab3c2; --gold:#c9a86a; --gold-dim:#8f7648;
+    --white:#f4f1ea;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--gold)}
+  button{font:inherit}
+  .previewbar{background:#1a2436;color:var(--muted);text-align:center;padding:.55rem 1rem;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.8rem;letter-spacing:.08em;border-bottom:1px solid var(--line)}
+  header{background:rgba(14,22,38,.96);border-bottom:1px solid var(--line);padding:.85rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+  .brand{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-weight:800;letter-spacing:.12em;font-size:.95rem}
+  .brand span{color:var(--gold);font-weight:600;letter-spacing:.06em}
+  nav{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.82rem;letter-spacing:.06em}
+  nav a{color:var(--text);text-decoration:none;margin-left:1rem}
+  nav a:hover,nav a:focus{color:var(--gold);text-decoration:underline}
+  .wrap{max-width:920px;margin:0 auto;padding:0 1.25rem}
+  /* Slim hero: text-led, no dominating cover */
+  .hero{padding:2.2rem 0 1.6rem;border-bottom:1px solid var(--line);display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap}
+  .hero-main{flex:1;min-width:280px}
+  .eyebrow{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .hero h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;margin:.45rem 0 .4rem;font-weight:700}
+  .hero .lede{font-size:1.08rem;color:var(--muted);max-width:62ch}
+  .hero .byline{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.9rem;color:var(--muted);margin-top:.9rem}
+  .hero-photo{width:200px;flex:0 0 auto;text-align:center}
+  .hero-photo img{width:200px;height:auto;border-radius:8px;border:2px solid var(--gold-dim)}
+  .hero-photo figcaption{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.72rem;color:var(--muted);margin-top:.4rem}
+  .btnrow{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+  .btn{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.88rem;font-weight:650;letter-spacing:.02em;text-decoration:none;padding:.6rem 1.05rem;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer;border-radius:4px}
+  .btn.solid{background:var(--gold);color:#101827;border-color:var(--gold)}
+  .btn:hover,.btn:focus{filter:brightness(1.12);transform:translateY(-1px)}
+  .btn.active{background:var(--gold);color:#101827}
+  .ebook-banner{margin:1.4rem 0 .4rem;border:1px solid var(--gold);background:var(--card2);border-radius:8px;padding:1.2rem 1.3rem}
+  .ebook-banner .eyebrow{color:var(--gold)}
+  .ebook-banner h2{margin:.35rem 0 .5rem;text-transform:none;letter-spacing:.02em;font-size:1.35rem}
+  .ebook-banner p{color:var(--text);margin:.45rem 0}
+  .ebook-banner .stores{color:var(--muted);font-size:.98rem}
+  .journal-titles{list-style:none;margin:.4rem 0 .8rem}
+  .journal-titles li{padding:.35rem 0;border-bottom:1px solid var(--line)}
+  .journal-titles a{font-size:1.02rem}
+  section{padding:2.2rem 0}
+  h2{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:1.15rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text);margin-bottom:.35rem}
+  .section-note{color:var(--muted);font-size:.98rem;margin-bottom:1.2rem;max-width:68ch}
+  /* Tabs */
+  .tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin:1rem 0 1.2rem}
+  .tab{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.85rem;padding:.5rem .9rem;border:1px solid var(--line);background:var(--bg2);color:var(--text);cursor:pointer;border-radius:999px}
+  .tab:hover{border-color:var(--gold)}
+  .tab.active{background:var(--gold);color:#101827;border-color:var(--gold);font-weight:700}
+  .panel{display:none}
+  .panel.active{display:block}
+  /* Post-style update cards: small thumbnails, not hero images */
+  .feed{display:grid;gap:1rem}
+  .post{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.2rem;transition:border-color .15s, box-shadow .15s}
+  .post:hover{border-color:var(--gold-dim);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .post-head{display:flex;gap:.95rem;align-items:flex-start}
+  .thumb{width:76px;height:108px;flex:0 0 auto;object-fit:cover;border:1px solid var(--line);border-radius:3px;background:var(--bg2)}
+  .thumb-block{width:76px;height:108px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:var(--bg2);border:1px solid var(--line);border-radius:3px;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-weight:800;font-size:1.6rem;color:var(--gold)}
+  .post h3{font-size:1.12rem;line-height:1.3}
+  .post .meta{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.8rem;color:var(--muted);letter-spacing:.04em;margin-top:.2rem}
+  .badge{display:inline-block;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--gold-dim);color:var(--gold);padding:.12rem .5rem;border-radius:999px;margin-top:.5rem}
+  .post p{margin:.7rem 0}
+  .friend-img{width:100%;max-width:360px;height:auto;display:block;border:1px solid var(--line);border-radius:6px;margin:.4rem 0}
+  .details{display:none;margin-top:.6rem;border-top:1px solid var(--line);padding-top:.7rem;color:var(--muted)}
+  .details.open{display:block}
+  .prompt{font-style:italic;color:var(--text)}
+  .actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
+  .actions .btn{padding:.45rem .85rem;font-size:.82rem}
+  .toast{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%);background:var(--white);color:#101827;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.88rem;padding:.65rem 1rem;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;z-index:50}
+  /* Chooser */
+  .chooser{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:1.2rem}
+  .chooser-result{margin-top:.9rem;padding:.8rem 1rem;background:var(--card);border-left:3px solid var(--gold);display:none}
+  .chooser-result.show{display:block}
+  .about{display:flex;gap:1.4rem;flex-wrap:wrap;align-items:flex-start}
+  .about img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:2px solid var(--gold-dim)}
+  .about .txt{flex:1;min-width:260px}
+  .about p{margin-bottom:.9rem}
+  footer{border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:var(--muted);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.85rem}
+  #toTop{position:fixed;right:1rem;bottom:1rem;display:none;z-index:40}
+  @media(max-width:600px){.hero-photo{width:160px}.hero-photo img{width:160px;height:auto}}
+
+  /* Kill Board additions (site palette) */
+  .skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:1rem;top:1rem;width:auto;height:auto;background:var(--card);color:var(--text);padding:.5rem 1rem;border:1px solid var(--gold);z-index:30}
+  .kb-hero{padding:2.2rem 0 1.6rem;border-bottom:1px solid var(--line)}
+  .kb-hero h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;margin:.45rem 0 .4rem}
+  .kb-hero .byline{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.9rem;color:var(--muted);margin:.2rem 0 1rem}
+  .kb-hero .lede{font-size:1.08rem;color:var(--muted);max-width:68ch}
+  .kb section{padding:1.6rem 0}
+  .kb h2{margin-bottom:.8rem}
+  .kb h3{font-size:1.12rem;margin:1.4rem 0 .5rem}
+  .kb p{margin:.7rem 0}
+  .kb code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--bg2);border:1px solid var(--line);padding:.08em .35em;border-radius:4px;overflow-wrap:anywhere}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.8rem;margin:1.2rem 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem}
+  .stat .n{display:block;font-size:1.9rem;font-weight:700;line-height:1.1;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+  .stat .l{display:block;color:var(--muted);font-size:.88rem;margin-top:.3rem}
+  .stat.good .n{color:#8fbf7f} .stat.hot .n{color:var(--gold)} .stat.warn .n{color:#d9a441}
+  .tablewrap{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:8px}
+  .kb table{border-collapse:collapse;width:100%;min-width:30rem;background:var(--card)}
+  .kb caption{text-align:left;padding:.8rem 1rem .2rem;font-weight:600}
+  .kb th,.kb td{text-align:left;padding:.6rem 1rem;border-top:1px solid var(--line);vertical-align:top}
+  .kb thead th{border-top:none;color:var(--muted);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+  .kb td.num,.kb th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .note{background:var(--card);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:.9rem 1.1rem;margin:1.1rem 0}
+  .note strong{color:var(--gold)}
+  ol.legs li{margin:.45rem 0}
+  .kb ul li{margin:.4rem 0}
+  @media(max-width:34rem){.kb table{min-width:24rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="brand">MILES KIMMONS <span>· KDI BOOKS</span></div>
+  <nav><a href="index.html">Home</a><a href="index.html#books">Books</a><a href="index.html#ebooks">Ebooks</a><a href="journal.html">Journal</a><a href="kill-board.html" aria-current="page">Kill Board</a><a href="index.html#support">Support</a><a href="index.html#contact">Contact</a></nav>
+</header>
+
+<main class="wrap kb" id="main">
+  <div class="kb-hero">
+    <p class="eyebrow">Anti-phishing work</p>
+    <h1>Scam Kill Board — Public Edition</h1>
+    <p class="byline"><strong>By Miles Kimmons</strong> · Updated December 22, 2026 · Board data as of December 21, 2026; live/dead recheck as of December 20, 2026</p>
+    <p class="lede">A running public record of phishing and smishing lures caught, reported, and — where the evidence supports it — confirmed dead. This is a sanitized edition: live lure addresses, pending-report details, and personal data are withheld (see <a href="#withheld">“What this page does not show”</a>). Dead domains are listed defanged, with <code>[.]</code> in place of each dot, so nothing here is clickable.</p>
+  </div>
+
+
+<section aria-labelledby="headline">
+  <h2 id="headline">Headline numbers</h2>
+  <div class="stats">
+    <div class="stat"><span class="n">66</span><span class="l">Lure rows on the board (Oct–Dec 2026)</span></div>
+    <div class="stat good"><span class="n">5</span><span class="l">Confirmed suspended (registrar hold)</span></div>
+    <div class="stat good"><span class="n">13</span><span class="l">Dead / unregistered at recheck</span></div>
+    <div class="stat warn"><span class="n">11</span><span class="l">Still live at recheck (names withheld)</span></div>
+    <div class="stat hot"><span class="n">14 of 15</span><span class="l">Unique cloud-storage claim pages still live</span></div>
+    <div class="stat"><span class="n">27</span><span class="l">Campaign sections tracked</span></div>
+  </div>
+  <div class="tablewrap">
+  <table>
+    <caption>Board totals and December 20, 2026 recheck outcomes</caption>
+    <thead><tr><th scope="col">Measure</th><th scope="col" class="num">Count</th></tr></thead>
+    <tbody>
+      <tr><td>Lure rows on the board (Oct–Dec 2026)</td><td class="num"><strong>66</strong></td></tr>
+      <tr><td>Campaign sections tracked</td><td class="num">27</td></tr>
+      <tr><td>Rows rechecked live/dead on Dec 20, 2026</td><td class="num">64</td></tr>
+      <tr><td>Confirmed suspended (registrar hold)</td><td class="num"><strong>5</strong></td></tr>
+      <tr><td>Dead / unregistered at recheck</td><td class="num"><strong>13</strong></td></tr>
+      <tr><td>Never registered (fake or spoofed sender domain)</td><td class="num">17</td></tr>
+      <tr><td>Indeterminate at recheck</td><td class="num">17</td></tr>
+      <tr><td>Still live at recheck (names withheld)</td><td class="num">11</td></tr>
+      <tr><td>Edge-blocked but still registered (name withheld)</td><td class="num">1</td></tr>
+      <tr><td>New rows added Dec 21, not yet rechecked (names withheld)</td><td class="num">2</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Flagged by month: 3 pre-existing cases from October 2026, 56 rows flagged in November 2026, and 7 in December 2026.</p>
+  <p><strong>How these were counted.</strong> One row = one lure as recorded on the internal board, grouped under 27 campaign sections. The December 20 recheck covered the 64 rows then on the board; the two December 21 additions had not been rechecked when this edition was prepared. Recheck method: DNS lookups from two independent resolvers, registry (RDAP) status for the registrable domain, and a safe request to the host root only — no lure pages were interacted with. Claim-page status was tracked separately from sender-domain status, because most claim pages sit on abused cloud storage rather than on the sender domain.</p>
+  <div class="note"><strong>An honesty note on causation.</strong> “Dead/unregistered” means the domain no longer resolves and is absent from the registry or in redemption. Disposable sender domains are often abandoned or left to expire, so a death after a filing does not by itself prove the filing caused it. “Confirmed suspended” is the stronger claim: the registry showed a registrar hold (clientHold) and the name did not resolve on either resolver. Even there, timing is reported, not proof of which report did the work.</div>
+</section>
+
+<section aria-labelledby="outcomes">
+  <h2 id="outcomes">Outcomes at the December 20 recheck</h2>
+  <p>Of the 64 rechecked rows:</p>
+  <ul>
+    <li><strong>5 confirmed suspended</strong> — registrar hold in the registry, no DNS resolution.</li>
+    <li><strong>13 dead/unregistered</strong> — no resolution; registry record gone or in redemption.</li>
+    <li><strong>17 never registered</strong> — the sender domain was spoofed or used a non-existent top-level domain, so there was no registrar to report it to. The reportable infrastructure in those cases was the claim page, the sending host, and the return-path domain.</li>
+    <li><strong>17 indeterminate</strong> — mostly domains still registered whose specific sending host has no address record (the claim page lives elsewhere), hosts that timed out from the checking vantage point, or abused legitimate infrastructure. Indeterminate is not called dead.</li>
+    <li><strong>11 still live and 1 edge-blocked</strong> — counted here, named nowhere on this page. Publishing a live lure address would only send it traffic.</li>
+  </ul>
+  <p>Claim pages are the weak point. Of 38 rechecked rows with a claim page on abused cloud storage, 35 still returned a live page on December 20; by unique claim object, 14 of 15 were still live despite repeated abuse reports to the storage provider. One claim object had gone to a 404 after November reports (removed or expired; cause not proven), and one image-hosting account used for a claim page was disabled by the provider the day after it was reported, with its page returning 403 at recheck.</p>
+</section>
+
+<section aria-labelledby="families">
+  <h2 id="families">Campaign families</h2>
+  <p>Counts are board rows, grouped by lure type. Brand names below are the brands being impersonated, not the senders.</p>
+  <div class="tablewrap">
+  <table>
+    <caption>Lure rows by campaign family, October–December 2026</caption>
+    <thead><tr><th scope="col">Family</th><th scope="col" class="num">Rows</th><th scope="col">What it looks like</th></tr></thead>
+    <tbody>
+      <tr><td>Cloud-storage suspension / billing update</td><td class="num">20</td><td>“Payment failed — your account will be suspended, your photos and videos will be deleted.” The single largest family, re-sent for weeks under rotating sender domains, with claim pages on abused cloud storage. Includes iCloud-flavored variants.</td></tr>
+      <tr><td>MyChart / Medicare kit</td><td class="num">9</td><td>“Your Medicare Kit is here” survey-reward lures impersonating a patient portal and Medicare. Re-sent at least nine times on this board from November into December, rotating sender domains and claim pages while reusing filler text and campaign tags.</td></tr>
+      <tr><td>Retail prize and gift-card surveys</td><td class="num">10</td><td>Fake prize wins and gift-card surveys impersonating big-box, home-improvement, grocery, and casino brands. Several share the same claim page as the Medicare-kit family — same operator, different costume.</td></tr>
+      <tr><td>Health, benefits, and vehicle-protection</td><td class="num">5</td><td>Insurer giveaway, Medicare enrollment, tax-rebate disbursement, and vehicle-protection quote lures.</td></tr>
+      <tr><td>Security, banking, and marketplace account scares</td><td class="num">7</td><td>Antivirus “protection expired / account suspended” renewals, investing-app and credit-card application impersonation, and seller-payment verification clones.</td></tr>
+      <tr><td>Fake share and location notifications</td><td class="num">4</td><td>“Photos were shared with you” and fake location-share alerts impersonating cloud-drive and maps services, with dating-bait wording.</td></tr>
+      <tr><td>Foreign-language account lures</td><td class="num">4</td><td>Japanese- and Chinese-language receipt, sign-in, and payment-method lures impersonating major platforms.</td></tr>
+      <tr><td>Advance-fee and picture-bait</td><td class="num">3</td><td>Classic advance-fee (“419”) first contacts and a fake forwarded-message lure with a single bare link.</td></tr>
+      <tr><td>Smishing (text-message lures)</td><td class="num">3</td><td>A fake loan-approval text, a fake-login text, and a parcel e-sign text. All three share a recognizable URL-suffix pattern (a short code ending in the same letter sequence) across different domains — a kit fingerprint worth knowing, described here without printing a live address.</td></tr>
+      <tr><td>Adult-video trial funnel</td><td class="num">1</td><td>Fake video-player page funneling to a trial signup, re-sent under a new sender domain in December.</td></tr>
+      <tr><td><strong>Total</strong></td><td class="num"><strong>66</strong></td><td></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Patterns that repeat across families: claim pages hosted on abused cloud storage instead of the sender domain; spoofed sender domains with non-existent endings; return-path and relay domains rotated faster than sender domains; the same claim page reused across brands; and filler text appended to pad messages past filters.</p>
+</section>
+
+<section aria-labelledby="method">
+  <h2 id="method">Where reports go: the seven-leg method</h2>
+  <p>Each lure is worked as an evidence packet — full headers, defanged indicators, registry and hosting lookups — and filed, where applicable, on up to seven legs:</p>
+  <ol class="legs">
+    <li><strong>Registrar</strong> of the lure/sender domain (and of return-path domains where they differ).</li>
+    <li><strong>Host / CDN</strong> serving the lure or sending the mail, including the claim-page host when it is abused cloud storage or an image host.</li>
+    <li><strong>Google Safe Browsing</strong> report.</li>
+    <li><strong>APWG</strong> (Anti-Phishing Working Group) report.</li>
+    <li><strong>FTC</strong> ReportFraud report.</li>
+    <li><strong>IC3</strong> (FBI Internet Crime Complaint Center) complaint — included on every filing run.</li>
+    <li><strong>7726</strong> forward for text-message lures (the carrier spam-reporting short code); not applicable to email.</li>
+  </ol>
+  <p>Not every leg applies to every lure: a spoofed sender domain has no registrar, and an email has no 7726 leg. In the December 20 blanket filing run, 103 staged draft files were inventoried and 68 email legs were filed that day alone, with form-based legs prepared as exact payloads for browser submission.</p>
+
+  <h3>Registrar and host response patterns (aggregate)</h3>
+  <ul>
+    <li>Volume concentrates in a few places. Counting board rows whose filing record names each provider (a row can name several): the claim-page cloud-storage provider appears in 34 rows; one large registrar in 18; a major VPS host and a major CDN in 10 each; two other registrars in 6 each.</li>
+    <li>Email abuse reports work at some registrars and hosts; others are form-only, and at least one registrar replied that email reports are no longer accepted and directed the report to its web form. Form-only routes are slower and are where filings stall.</li>
+    <li>The clearest wins are registrar holds: 5 confirmed suspensions at recheck, three of which had not been previously recorded as confirmed. No registrar confirmation was received for those three, so the hold is reported as observed fact, not as a credited takedown.</li>
+    <li>Abused legitimate infrastructure (a real company’s sending domain, an ISP mailbox, a university mailbox) is reported to the provider for account action, not treated as a domain to kill — those rows land in “indeterminate” by design.</li>
+    <li>Claim-page hosting is the slowest surface: as noted above, 14 of 15 unique cloud-storage claim objects were still live at recheck despite repeated reports. Killing the sender domain does not kill the page the victim actually lands on.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="dead">
+  <h2 id="dead">Confirmed dead and suspended domains (defanged)</h2>
+  <p>The 18 rows below are the only lure domains named on this page: 5 confirmed suspended and 13 dead/unregistered at the December 20, 2026 recheck. Every dot is replaced with <code>[.]</code>. Do not “fix” them into live links; some names could be re-registered by anyone in the future, which is exactly why they stay defanged.</p>
+
+  <h3>Confirmed suspended (5)</h3>
+  <div class="tablewrap">
+  <table>
+    <caption>Domains confirmed suspended at the December 20, 2026 recheck</caption>
+    <thead><tr><th scope="col">Flagged</th><th scope="col">Domain (defanged)</th></tr></thead>
+    <tbody>
+      <tr><td>Oct 2026 (pre-existing)</td><td><code>sellerpaymentverify[.]com</code></td></tr>
+      <tr><td>2026-11-14</td><td><code>trumoeny[.]com</code></td></tr>
+      <tr><td>2026-11-15</td><td><code>tpykljcd[.]google[.]torixpulse[.]biz[.]id</code></td></tr>
+      <tr><td>2026-11-21</td><td><code>sorianamx[.]com</code></td></tr>
+      <tr><td>2026-11-28</td><td><code>dudusk[.]com</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Dead / unregistered (13)</h3>
+  <div class="tablewrap">
+  <table>
+    <caption>Domains dead or unregistered at the December 20, 2026 recheck</caption>
+    <thead><tr><th scope="col">Flagged</th><th scope="col">Domain (defanged)</th></tr></thead>
+    <tbody>
+      <tr><td>2026-11-08</td><td><code>siavz[.]tjgbgt[.]com</code></td></tr>
+      <tr><td>2026-11-09</td><td><code>united-healthcare-giveaway782694742[.]782694742[.]tbcufclqdyau[.]com</code></td></tr>
+      <tr><td>2026-11-10</td><td><code>bfvee[.]tjgbgt[.]com</code></td></tr>
+      <tr><td>2026-11-10</td><td><code>savcqlzrk[.]us</code></td></tr>
+      <tr><td>2026-11-10</td><td><code>united-healthcare-giveaway782694742[.]782694742[.]fjpncsjnqiao[.]com</code></td></tr>
+      <tr><td>2026-11-11</td><td><code>aqbqf[.]uorhdhre[.]com</code></td></tr>
+      <tr><td>2026-11-16</td><td><code>edirellf[.]pmhetf[.]asivingservicesu[.]uk[.]com</code></td></tr>
+      <tr><td>2026-11-19</td><td><code>dtmwlsvq[.]vimmdchbx[.]us</code></td></tr>
+      <tr><td>2026-11-22</td><td><code>jgzshign[.]dtxckbfjt[.]us</code></td></tr>
+      <tr><td>2026-11-23</td><td><code>olgo[.]mugpunter[.]com</code></td></tr>
+      <tr><td>2026-11-23</td><td><code>u8xwt0zws2gamamfq3[.]com</code></td></tr>
+      <tr><td>2026-11-23</td><td><code>usjghoxez[.]us</code></td></tr>
+      <tr><td>2026-11-26</td><td><code>biusbhdgyan[.]jp</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section aria-labelledby="withheld">
+  <h2 id="withheld">What this page does not show</h2>
+  <p>Withheld by design: the names of the 11 still-live and 1 edge-blocked lure domains, the 17 indeterminate and 17 never-registered sender domains, and the 2 newest rows (aggregate counts only); live claim-page addresses; pending, staged, or unfiled report details beyond aggregate counts; open ticket and confirmation numbers; sender phone numbers; email addresses of any kind; and any victim or personal data. If a domain named above ever resolves again, treat it as hostile and report it — a dead name on this page is a historical record, not a safety guarantee.</p>
+</section>
+
+<section aria-labelledby="about">
+  <h2 id="about">About</h2>
+  <p>This board is maintained by <strong>Miles Kimmons</strong> as part of ongoing anti-phishing work: catching lures in the wild, building evidence packets, filing abuse reports on the seven legs above, and rechecking outcomes instead of assuming a filing worked. Corrections are welcome — if a domain listed as dead is live again, that is worth knowing.</p>
+  <div class="btnrow"><a class="btn" href="index.html#scam">Report a domain that is live again</a></div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>© 2026 Miles Kimmons · KDI Books · Tullahoma, Tennessee</p>
+    <p>Scam Kill Board — Public Edition · Last updated December 22, 2026. Data as of December 21, 2026 (board) and December 20, 2026 (live/dead recheck).</p>
+    <p>Books: <a href="index.html#books">KDI Books</a> · <a href="index.html">Author page</a></p>
+  </div>
+</footer>
+</body>
+</html>
