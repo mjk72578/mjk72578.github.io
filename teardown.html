@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I tracked 66 phishing lures. Here's what actually kills them. | Miles Kimmons</title>
+<meta name="description" content="66 phishing and smishing lures, seven filing legs each, and an honest scoreboard: 5 suspended, 13 dead, 11 still live. By Miles Kimmons.">
+<style>
+:root{--bg:#0e1626;--card:#182640;--line:#2c3a55;--text:#e9e6dc;--muted:#aab3c2;--gold:#c9a86a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--gold);overflow-wrap:anywhere}
+header{border-bottom:1px solid var(--line);padding:.85rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
+.brand{font-family:system-ui,sans-serif;font-weight:800;letter-spacing:.12em} .brand span{color:var(--gold)}
+nav a{color:var(--text);text-decoration:none;margin-left:1rem;font-family:system-ui,sans-serif;font-size:.85rem}
+.wrap{max-width:820px;margin:0 auto;padding:2.2rem 1.25rem 3rem}
+.eyebrow{font-family:system-ui,sans-serif;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.15;margin:.5rem 0}
+.byline{font-family:system-ui,sans-serif;color:var(--muted);margin-bottom:1.6rem}
+p{margin:1rem 0} h2{font-family:system-ui,sans-serif;margin:2rem 0 .6rem;font-size:1.2rem}
+ol,ul{margin:1rem 0 1rem 1.4rem} li{margin:.55rem 0}
+footer{border-top:1px solid var(--line);padding:1.4rem 1.25rem;color:var(--muted);font-family:system-ui,sans-serif;font-size:.85rem;text-align:center}
+</style></head><body>
+<header><div class="brand">MILES KIMMONS <span>· KDI Books</span></div><nav><a href="index.html">Home</a><a href="kill-board.html">Kill Board</a><a href="journal.html">Journal</a></nav></header>
+<main class="wrap">
+<div class="eyebrow">Anti-phishing work</div>
+<h1>I tracked 66 phishing lures and filed on seven legs each. Here's what actually kills them.</h1>
+<div class="byline">By Miles Kimmons · December 22, 2026</div>
+<p>Disclosure first: I&#x27;m Miles Kimmons. I am an author and cybersecurity enthusiast in Tennessee, I built a phishing-triage toolkit called ScamIntel, and I file takedown requests  when I find those lures. I have a website where they can be reported to me and I defang and report them across seven legs.  This is the workflow and the numbers. Steal the workflow; the tool link is at the bottom of this page.</p>
+<p>Since October I&#x27;ve kept a kill board: every phishing and smishing lure that lands in my inboxes or gets handed to me, worked as an evidence packet and filed wherever it applies. As of this week it&#x27;s 66 lure rows across 27 campaign families. On December 20 I rechecked the 64 rows then on the board — DNS from two resolvers, registry status, safe request to the host root, no clicking lure pages.</p>
+<p>The scoreboard: 5 confirmed suspended (registrar hold, name doesn&#x27;t resolve), 13 dead or unregistered, 17 never registered at all (spoofed sender or a fake TLD — nothing to report to a registrar), 17 indeterminate, 11 still live, 1 edge-blocked. And the part that annoys me and should you: of 15 unique claim pages hosted on abused cloud storage, 14 were still live at recheck despite repeated reports. You can kill the sender domain and the page the victim actually lands on just sits there.</p>
+<p>One honesty note before the method: dead does not prove my filing killed it. Disposable sender domains get abandoned and expire on their own. A registrar hold is the stronger claim, and even there I report timing, not proof of which report did the work. Anybody selling takedowns who won&#x27;t say that out loud is making a claim they can&#x27;t prove on the evidence.</p>
+<h2>My seven legs</h2>
+<p>Every lure gets filed on every leg that applies. Some don&#x27;t. Here they are:</p>
+<ol><li><strong>Registrar</strong> of the lure/sender domain (and return-path domains where they differ) — the only desk that can suspend the name itself.</li><li><strong>Host / CDN</strong> serving the page or sending the mail, including the claim-page host when it&#x27;s abused cloud storage.</li><li><strong>Google Safe Browsing</strong> — fastest user-facing win; the browser warning protects the next person before any takedown lands.</li><li><strong>APWG</strong> — industry feed.</li><li><strong>FTC ReportFraud</strong> — pattern record.</li><li><strong>IC3</strong> — federal complaint record, every run. Save the complaint ID; there&#x27;s no file upload, so the evidence packet is referenced as available on request.</li><li><strong>7726</strong> for text lures — forward the message to the carrier spam short code. Free, ten seconds, almost nobody does it. Everyone should. Tell people about this.</li></ol>
+<p>Not every leg applies to every lure,as I&#x27;ve stated above. A spoofed sender domain has no registrar. An email has no 7726 leg. In my December 20 blanket run I inventoried 103 staged draft files and filed 93 Sent-verified email legs that day alone, with the form-only legs prepared as exact payloads — because form-only abuse desks are where filings go to stall.</p>
+<h2>What volume taught me</h2>
+<ul><li><strong>Registrar ≠ host.</strong> File one and stop is the classic mistake. Most people don&#x27;t even do that. The registrar can kill the name; the host can kill the content today. Both, every time.</li><li><strong>Evidence pack first, filing second.</strong> Full headers, defanged indicators, registry and hosting lookups, timestamps. Every desk asks for a subset. Build the pack once, file seven times.</li><li><strong>Track legs, not lures.</strong> One lure is up to seven filings, each with its own ticket and status. A staged draft sitting silent is a failure, not a status — I reprompt myself on unfiled legs until they&#x27;re filed or dropped on purpose.</li><li><strong>Edge-blocked is not dead.</strong> A 403 from a CDN edge means the name still exists. I count it separately and so should you.</li><li><strong>The claim page is the weak point.</strong> Sender domains rotate in hours; the cloud-storage claim page gets reused across brands and campaigns. That&#x27;s where provider abuse desks need the pressure, and where they&#x27;re slowest.</li><li><strong>Never guarantee removal.</strong> I sell filing quality, speed, and an honest recheck. Registrars and hosts decide. Anybody who promises you a takedown is promising somebody else&#x27;s decision.</li></ul>
+<h2>The client-facing part</h2>
+<p>Owners don&#x27;t read header analysis. They read one page: what it was, who it targeted, what we filed, what&#x27;s still pending, what staff should tell customers who call. The filing is labor; the calm one-pager is the product. The summary is the product.</p>
+<p>The full public board — counts, campaign families, the 18 confirmed dead/suspended domains listed defanged, and what I withhold and why — is here: <a href="https://mjk72578.github.io/kill-board.html">https://mjk72578.github.io/kill-board.html</a></p>
+<p>The checklists and templates I use are packaged as ScamIntel: <a href="https://www.agensi.io/skills/scamintel-defensive-email-phishing-triage.">https://www.agensi.io/skills/scamintel-defensive-email-phishing-triage.</a> Happy to answer questions about any leg, especially registrar-vs-host routing, which is where most reports stall.</p>
+</main>
+<footer>© Miles Kimmons · <a href="kill-board.html">Scam Kill Board</a> · <a href="index.html#scam">Report a scam</a></footer>
+</body></html>
