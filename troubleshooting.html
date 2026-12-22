@@ -24,7 +24,7 @@ footer{border-top:1px solid var(--line);padding:1.4rem 1.25rem;color:var(--muted
 <main class="wrap">
 <div class="eyebrow">ScamIntel support</div>
 <h1>ScamIntel troubleshooting</h1>
-<div class="byline">By Miles Kimmons · Version 2.5.1 · Updated December 22, 2026</div>
+<div class="byline">By Miles Kimmons · Version 3.0.0 · Updated December 22, 2026</div>
 
 <p>Stuck? Work this page top to bottom — most problems are the input file, not the tool. Still stuck after that, email <a href="mailto:mjk72578@gmail.com">mjk72578@gmail.com</a> with the checklist at the bottom. Never send passwords, one-time codes, payment details, live lure links, or client/victim personal data. Defanged, sanitized examples only.</p>
 
@@ -38,7 +38,7 @@ footer{border-top:1px solid var(--line);padding:1.4rem 1.25rem;color:var(--muted
 </ul>
 
 <h2>2. Run it</h2>
-<pre><code>python3 email-phish-takedown-2.5.1.py collect --eml suspicious-message.eml --slug case-name</code></pre>
+<pre><code>python3 scamintel.py run --eml suspicious-message.eml --slug case-name</code></pre>
 <p>Requirements: Python 3.8 or newer, standard library only — nothing to install. No mail account credentials. Offline by default; network collection is opt-in only. Check your Python with <code>python3 --version</code>. On Windows, <code>py -3</code> often works where <code>python3</code> does not.</p>
 <p>Optional: sign the generated drafts with your name using <code>--sender-name "Your Name"</code>. Without it, drafts carry a <code>Your Name</code> placeholder — always review and replace it before filing.</p>
 
@@ -54,7 +54,7 @@ footer{border-top:1px solid var(--line);padding:1.4rem 1.25rem;color:var(--muted
 </ul>
 
 <h2>4. Verify a case</h2>
-<pre><code>python3 email-phish-takedown-2.5.1.py verify --case-dir &lt;case-dir&gt;</code></pre>
+<pre><code>python3 scamintel.py verify --dir &lt;case-dir&gt;</code></pre>
 <p>Verify reports PASS / MISMATCH / MISSING / UNEXPECTED / MANIFEST_TAMPERED against the tamper-evident manifest. A mismatch means the case files changed after collection — re-collect from the original .eml rather than editing evidence.</p>
 
 <h2>5. What the tool will not do</h2>
@@ -65,10 +65,16 @@ footer{border-top:1px solid var(--line);padding:1.4rem 1.25rem;color:var(--muted
 <li>Heuristic flags are not proof. A flagged anomaly means look closer; a clean result is not a safety certificate. A human makes the verdict.</li>
 </ul>
 
+<h2>Flagship notes</h2>
+<ul>
+<li><strong>[FILL: ...] placeholders:</strong> offline runs cannot resolve registrar/host contacts, so those fields are left for you rather than guessed. Re-run with <code>--network</code> for opt-in resolution, or fill them from your own lookup.</li>
+<li><strong>Only six leg drafts:</strong> the 7726 SMS leg appears only when the lure also arrived by text (pass <code>--sms-sender</code> and <code>--sms-body</code>). Email-only incidents honestly draft six legs.</li>
+<li><strong>--network:</strong> opt-in active collection (redirects/TLS/DNS) with SSRF guards. Offline is the default and needs no network at all.</li>
+</ul>
 <h2>6. Email support checklist</h2>
 <p>Email <a href="mailto:mjk72578@gmail.com">mjk72578@gmail.com</a> and include:</p>
 <ol>
-<li>ScamIntel version (2.5.1) and where you got it.</li>
+<li>ScamIntel version (3.0.0) and where you got it.</li>
 <li>Your operating system and <code>python3 --version</code> output.</li>
 <li>The exact command you ran (defang any live addresses).</li>
 <li>The exact error text, copied whole.</li>
