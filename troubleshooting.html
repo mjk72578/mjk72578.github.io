@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScamIntel Troubleshooting | Miles Kimmons</title>
+<meta name="description" content="ScamIntel troubleshooting: .eml export, common errors, offline mode, verifying a case, and how to get support.">
+<style>
+:root{--bg:#0e1626;--line:#2c3a55;--text:#e9e6dc;--muted:#aab3c2;--gold:#c9a86a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--gold);overflow-wrap:anywhere} code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:#182640;padding:.1rem .35rem;border-radius:4px}
+pre{background:#101a2c;border:1px solid var(--line);border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0}
+pre code{background:none;padding:0}
+header{border-bottom:1px solid var(--line);padding:.85rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
+.brand{font-family:system-ui,sans-serif;font-weight:800;letter-spacing:.12em}.brand span{color:var(--gold)}
+nav a{color:var(--text);text-decoration:none;margin-left:1rem;font-family:system-ui,sans-serif;font-size:.85rem}
+.wrap{max-width:820px;margin:0 auto;padding:2.2rem 1.25rem 3rem}
+.eyebrow{font-family:system-ui,sans-serif;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.15;margin:.5rem 0}
+.byline{font-family:system-ui,sans-serif;color:var(--muted);margin-bottom:1.4rem}
+p{margin:1rem 0}h2{font-family:system-ui,sans-serif;margin:2rem 0 .6rem;font-size:1.18rem}
+ol,ul{margin:1rem 0 1rem 1.4rem}li{margin:.5rem 0}
+footer{border-top:1px solid var(--line);padding:1.4rem 1.25rem;color:var(--muted);font-family:system-ui,sans-serif;font-size:.85rem;text-align:center}
+</style></head><body>
+<header><div class="brand">MILES KIMMONS <span>· KDI Books</span></div><nav><a href="index.html">Home</a><a href="teardown.html">Teardown</a><a href="kill-board.html">Kill Board</a></nav></header>
+<main class="wrap">
+<div class="eyebrow">ScamIntel support</div>
+<h1>ScamIntel troubleshooting</h1>
+<div class="byline">By Miles Kimmons · Version 2.5.1 · Updated December 22, 2026</div>
+
+<p>Stuck? Work this page top to bottom — most problems are the input file, not the tool. Still stuck after that, email <a href="mailto:mjk72578@gmail.com">mjk72578@gmail.com</a> with the checklist at the bottom. Never send passwords, one-time codes, payment details, live lure links, or client/victim personal data. Defanged, sanitized examples only.</p>
+
+<h2>1. Get a proper .eml file</h2>
+<p>ScamIntel needs the raw message with full headers. A forwarded copy, screenshot, or pasted body will run, but header and authentication analysis will be limited — and the report will say so.</p>
+<ul>
+<li><strong>Gmail:</strong> open the message → three-dot menu → <em>Show original</em> → <em>Download Original</em>.</li>
+<li><strong>Outlook:</strong> open the message → <em>Save As</em> → Outlook Message Format / .eml where offered.</li>
+<li><strong>Yahoo:</strong> open the message → <em>More</em> → <em>Download message</em>.</li>
+<li><strong>Apple Mail:</strong> select the message → <em>File → Save As</em> (Raw Message Source) or drag it to a folder to create a .eml.</li>
+</ul>
+
+<h2>2. Run it</h2>
+<pre><code>python3 email-phish-takedown-2.5.1.py collect --eml suspicious-message.eml --slug case-name</code></pre>
+<p>Requirements: Python 3.8 or newer, standard library only — nothing to install. No mail account credentials. Offline by default; network collection is opt-in only. Check your Python with <code>python3 --version</code>. On Windows, <code>py -3</code> often works where <code>python3</code> does not.</p>
+<p>Optional: sign the generated drafts with your name using <code>--sender-name "Your Name"</code>. Without it, drafts carry a <code>Your Name</code> placeholder — always review and replace it before filing.</p>
+
+<h2>3. Common problems</h2>
+<ul>
+<li><strong>“No such file” / file not found:</strong> you are not in the folder holding the .eml, or the filename differs. Run from the folder containing both files, or pass the full path to the .eml.</li>
+<li><strong>Python not found / wrong version:</strong> install Python 3.8+ from python.org, or use <code>py -3</code> on Windows. No third-party packages are required — if something asks you to pip install, you are running the wrong file.</li>
+<li><strong>Report says headers/authentication limited:</strong> the input was a forward or export without full headers. Re-export using step 1. Authentication results are read from the supplied Authentication-Results header; they are not re-verified against DNS offline.</li>
+<li><strong>Output folder collision:</strong> case directories are write-once by design. A collision raises an error instead of overwriting evidence. Use a new <code>--slug</code> for a new run.</li>
+<li><strong>Drafts say “Your Name”:</strong> set <code>--sender-name</code> as above, or edit the draft before filing. Drafts are human-review only — nothing is submitted automatically.</li>
+<li><strong>Network checks blocked or empty:</strong> offline is the default. Optional network collection can be refused by providers, rate limits, or dead infrastructure; results are labelled, and a blocked check is not evidence either way.</li>
+<li><strong>Attachment looks dangerous:</strong> attachments are extracted and hashed, never executed; JavaScript is never run. Still handle live samples on an isolated system, and never open lure links on a personal device.</li>
+</ul>
+
+<h2>4. Verify a case</h2>
+<pre><code>python3 email-phish-takedown-2.5.1.py verify --case-dir &lt;case-dir&gt;</code></pre>
+<p>Verify reports PASS / MISMATCH / MISSING / UNEXPECTED / MANIFEST_TAMPERED against the tamper-evident manifest. A mismatch means the case files changed after collection — re-collect from the original .eml rather than editing evidence.</p>
+
+<h2>5. What the tool will not do</h2>
+<ul>
+<li>It does not send, submit, or file abuse reports. You review and file each draft through that desk's own channel.</li>
+<li>It does not guarantee any registrar, host, or provider will act, or act by any date.</li>
+<li>It does not attribute a lure to a person or group, detonate attachments, or execute JavaScript.</li>
+<li>Heuristic flags are not proof. A flagged anomaly means look closer; a clean result is not a safety certificate. A human makes the verdict.</li>
+</ul>
+
+<h2>6. Email support checklist</h2>
+<p>Email <a href="mailto:mjk72578@gmail.com">mjk72578@gmail.com</a> and include:</p>
+<ol>
+<li>ScamIntel version (2.5.1) and where you got it.</li>
+<li>Your operating system and <code>python3 --version</code> output.</li>
+<li>The exact command you ran (defang any live addresses).</li>
+<li>The exact error text, copied whole.</li>
+<li>How the .eml was exported (step 1 method), and whether full headers were included.</li>
+</ol>
+<p>Support covers using the package as documented. It does not include filing reports on your behalf or handling a live incident. For the method behind the tool, read <a href="teardown.html">the seven-leg teardown</a> and the <a href="kill-board.html">public kill board</a>.</p>
+</main>
+<footer>© Miles Kimmons · <a href="mailto:mjk72578@gmail.com">mjk72578@gmail.com</a> · Defensive use only</footer>
+</body></html>
