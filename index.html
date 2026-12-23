@@ -1,750 +1,2052 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Miles Kimmons — KDI Books</title>
-<meta name="description" content="Miles Kimmons, author of Coast to Coast with the Armadillo, The Smoke of Edom, and Pergamum Forgotten. KDI Books, Tullahoma, Tennessee. Live author page.">
-<style>
-  :root{
-    --bg:#0e1626; --bg2:#131f33; --card:#182640; --card2:#1d2c47;
-    --line:#2c3a55; --text:#e9e6dc; --muted:#aab3c2; --gold:#c9a86a; --gold-dim:#8f7648;
-    --white:#f4f1ea;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text);line-height:1.6}
-  a{color:var(--gold)}
-  button{font:inherit}
-  .previewbar{background:#1a2436;color:var(--muted);text-align:center;padding:.55rem 1rem;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.8rem;letter-spacing:.08em;border-bottom:1px solid var(--line)}
-  header{background:rgba(14,22,38,.96);border-bottom:1px solid var(--line);padding:.85rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
-  .brand{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-weight:800;letter-spacing:.12em;font-size:.95rem}
-  .brand span{color:var(--gold);font-weight:600;letter-spacing:.06em}
-  nav{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.82rem;letter-spacing:.06em}
-  nav a{color:var(--text);text-decoration:none;margin-left:1rem}
-  nav a:hover,nav a:focus{color:var(--gold);text-decoration:underline}
-  .wrap{max-width:920px;margin:0 auto;padding:0 1.25rem}
-  /* Slim hero: text-led, no dominating cover */
-  .hero{padding:2.2rem 0 1.6rem;border-bottom:1px solid var(--line);display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap}
-  .hero-main{flex:1;min-width:280px}
-  .eyebrow{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-  .hero h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;margin:.45rem 0 .4rem;font-weight:700}
-  .hero .lede{font-size:1.08rem;color:var(--muted);max-width:62ch}
-  .hero .byline{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.9rem;color:var(--muted);margin-top:.9rem}
-  .hero-photo{width:200px;flex:0 0 auto;text-align:center}
-  .hero-photo img{width:200px;height:auto;border-radius:8px;border:2px solid var(--gold-dim)}
-  .hero-photo figcaption{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.72rem;color:var(--muted);margin-top:.4rem}
-  .btnrow{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
-  .btn{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.88rem;font-weight:650;letter-spacing:.02em;text-decoration:none;padding:.6rem 1.05rem;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer;border-radius:4px}
-  .btn.solid{background:var(--gold);color:#101827;border-color:var(--gold)}
-  .btn:hover,.btn:focus{filter:brightness(1.12);transform:translateY(-1px)}
-  .btn.active{background:var(--gold);color:#101827}
-  .ebook-banner{margin:1.4rem 0 .4rem;border:1px solid var(--gold);background:var(--card2);border-radius:8px;padding:1.2rem 1.3rem}
-  .ebook-banner .eyebrow{color:var(--gold)}
-  .ebook-banner h2{margin:.35rem 0 .5rem;text-transform:none;letter-spacing:.02em;font-size:1.35rem}
-  .ebook-banner p{color:var(--text);margin:.45rem 0}
-  .ebook-banner .stores{color:var(--muted);font-size:.98rem}
-  .journal-titles{list-style:none;margin:.4rem 0 .8rem}
-  .journal-titles li{padding:.35rem 0;border-bottom:1px solid var(--line)}
-  .journal-titles a{font-size:1.02rem}
-  section{padding:2.2rem 0}
-  h2{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:1.15rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text);margin-bottom:.35rem}
-  .section-note{color:var(--muted);font-size:.98rem;margin-bottom:1.2rem;max-width:68ch}
-  /* Tabs */
-  .tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin:1rem 0 1.2rem}
-  .tab{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.85rem;padding:.5rem .9rem;border:1px solid var(--line);background:var(--bg2);color:var(--text);cursor:pointer;border-radius:999px}
-  .tab:hover{border-color:var(--gold)}
-  .tab.active{background:var(--gold);color:#101827;border-color:var(--gold);font-weight:700}
-  .panel{display:none}
-  .panel.active{display:block}
-  /* Post-style update cards: small thumbnails, not hero images */
-  .feed{display:grid;gap:1rem}
-  .post{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.2rem;transition:border-color .15s, box-shadow .15s}
-  .post:hover{border-color:var(--gold-dim);box-shadow:0 6px 20px rgba(0,0,0,.25)}
-  .post-head{display:flex;gap:.95rem;align-items:flex-start}
-  .thumb{width:76px;height:108px;flex:0 0 auto;object-fit:cover;border:1px solid var(--line);border-radius:3px;background:var(--bg2)}
-  .thumb-block{width:76px;height:108px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:var(--bg2);border:1px solid var(--line);border-radius:3px;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-weight:800;font-size:1.6rem;color:var(--gold)}
-  .post h3{font-size:1.12rem;line-height:1.3}
-  .post .meta{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.8rem;color:var(--muted);letter-spacing:.04em;margin-top:.2rem}
-  .badge{display:inline-block;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--gold-dim);color:var(--gold);padding:.12rem .5rem;border-radius:999px;margin-top:.5rem}
-  .post p{margin:.7rem 0}
-  .friend-img{width:100%;max-width:360px;height:auto;display:block;border:1px solid var(--line);border-radius:6px;margin:.4rem 0}
-  .details{display:none;margin-top:.6rem;border-top:1px solid var(--line);padding-top:.7rem;color:var(--muted)}
-  .details.open{display:block}
-  .prompt{font-style:italic;color:var(--text)}
-  .actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
-  .actions .btn{padding:.45rem .85rem;font-size:.82rem}
-  .toast{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%);background:var(--white);color:#101827;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.88rem;padding:.65rem 1rem;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;z-index:50}
-  /* Chooser */
-  .chooser{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:1.2rem}
-  .chooser-result{margin-top:.9rem;padding:.8rem 1rem;background:var(--card);border-left:3px solid var(--gold);display:none}
-  .chooser-result.show{display:block}
-  .about{display:flex;gap:1.4rem;flex-wrap:wrap;align-items:flex-start}
-  .about img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:2px solid var(--gold-dim)}
-  .about .txt{flex:1;min-width:260px}
-  .about p{margin-bottom:.9rem}
-  footer{border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:var(--muted);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.85rem}
-  #toTop{position:fixed;right:1rem;bottom:1rem;display:none;z-index:40}
-  @media(max-width:600px){.hero-photo{width:160px}.hero-photo img{width:160px;height:auto}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miles Kimmons — KDI Custom Builds · ScamIntel · KDI Books</title>
+  <meta name="description" content="KDI Custom Builds, ScamIntel defensive phishing triage, Emergency Brand Impersonation Takedown, and KDI Books by Miles Kimmons in Tullahoma, Tennessee." />
+  <style>
+    :root {
+      --bg-0: #06090f;
+      --bg-1: #0b111e;
+      --bg-2: #10192b;
+      --surface: rgba(16, 25, 43, 0.72);
+      --surface-strong: rgba(19, 30, 52, 0.88);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-bright: rgba(34, 211, 238, 0.38);
+      --text: #e6edf7;
+      --text-muted: #98a8c0;
+      --text-dim: #6f819c;
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.14);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --radius-sm: 10px;
+      --radius: 16px;
+      --radius-lg: 22px;
+      --shadow-card: 0 18px 50px -20px rgba(0, 0, 0, 0.75);
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-0);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(900px 520px at 14% -4%, rgba(34, 211, 238, 0.14), transparent 62%),
+        radial-gradient(760px 460px at 86% 6%, rgba(52, 211, 153, 0.10), transparent 60%),
+        radial-gradient(640px 420px at 50% 62%, rgba(245, 158, 11, 0.06), transparent 65%),
+        var(--bg-0);
+    }
+
+    /* Ambient animated tactical grid */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-grid {
+      position: absolute;
+      inset: -40px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
+      animation: gridDrift 26s linear infinite;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      filter: blur(88px);
+      opacity: 0.24;
+      animation: orbFloat 18s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb.one {
+      top: -120px;
+      left: -80px;
+      background: var(--cyan);
+    }
+
+    .ambient-orb.two {
+      top: 18%;
+      right: -120px;
+      background: var(--emerald);
+      animation-delay: -6s;
+    }
+
+    @keyframes gridDrift {
+      from { transform: translateY(0); }
+      to { transform: translateY(48px); }
+    }
+
+    @keyframes orbFloat {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(28px, 24px) scale(1.06); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ambient-grid, .ambient-orb, .pulse-dot { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .tilt-card { transform: none !important; }
+      .tilt-glare { display: none !important; }
+    }
+
+    /* Layout Helpers */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Glass & 3D Tilt Cards */
+    .glass {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .glass:hover {
+      border-color: rgba(148, 163, 184, 0.30);
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.16s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    .tilt-card .tilt-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.13), transparent 62%);
+    }
+
+    .tilt-card:hover .tilt-glare {
+      opacity: 1;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sticky Navbar */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 9, 15, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(52, 211, 153, 0.18));
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.87rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 14px 20px 20px;
+      background: rgba(8, 12, 20, 0.96);
+    }
+
+    .mobile-menu.open { display: block; }
+
+    .mobile-menu a {
+      display: block;
+      padding: 10px 4px;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+      font-size: 0.95rem;
+    }
+
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #06b6d4, #10b981);
+      color: #041016;
+      box-shadow: 0 8px 26px -8px rgba(34, 211, 238, 0.65);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 32px -6px rgba(34, 211, 238, 0.8);
+    }
+
+    .btn-secondary {
+      background: rgba(16, 25, 43, 0.85);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-bright);
+      background: rgba(22, 34, 58, 0.95);
+    }
+
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.42);
+    }
+
+    .btn-amber:hover {
+      background: rgba(245, 158, 11, 0.22);
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    /* Pills & Eyebrows */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border: 1px solid var(--border);
+      background: rgba(16, 25, 43, 0.7);
+      color: var(--text-muted);
+    }
+
+    .pill.cyan { color: var(--cyan); border-color: rgba(34, 211, 238, 0.35); background: var(--cyan-soft); }
+    .pill.emerald { color: var(--emerald); border-color: rgba(52, 211, 153, 0.35); background: var(--emerald-soft); }
+    .pill.amber { color: #fbbf24; border-color: rgba(245, 158, 11, 0.38); background: var(--amber-soft); }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 2.1s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 46px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin: 14px 0 18px;
+      font-size: clamp(2.15rem, 4.4vw, 3.6rem);
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .grad-text {
+      background: linear-gradient(115deg, #ffffff 10%, #22d3ee 58%, #34d399 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 1.06rem;
+      max-width: 58ch;
+      margin: 0 0 24px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-panel {
+      padding: 22px;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.35);
+    }
+
+    .dots span:nth-child(1) { background: rgba(245, 158, 11, 0.75); }
+    .dots span:nth-child(2) { background: rgba(34, 211, 238, 0.75); }
+    .dots span:nth-child(3) { background: rgba(52, 211, 153, 0.75); }
+
+    .hero-panel-list {
+      display: grid;
+      gap: 10px;
+      margin: 14px 0 0;
+    }
+
+    .leg-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(7, 11, 20, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.11);
+      font-size: 0.83rem;
+    }
+
+    .leg-row code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.10);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    /* Prominent Honesty Banner */
+    .promise-banner {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 20px;
+      border-radius: var(--radius);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.10), rgba(16, 25, 43, 0.84) 45%, rgba(52, 211, 153, 0.08));
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      margin-top: 24px;
+    }
+
+    .promise-banner .btn {
+      flex-shrink: 0;
+    }
+
+    .promise-text {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .promise-text span {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .section-head p {
+      margin: 8px 0 0;
+      color: var(--text-muted);
+      max-width: 60ch;
+      font-size: 0.96rem;
+    }
+
+    /* Interactive Workflow Stepper */
+    .stepper-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .step-tab {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(11, 17, 30, 0.72);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+    }
+
+    .step-tab:hover {
+      border-color: rgba(34, 211, 238, 0.35);
+      color: var(--text);
+    }
+
+    .step-tab.active {
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.14), rgba(16, 25, 43, 0.92));
+      border-color: rgba(34, 211, 238, 0.55);
+      color: var(--text);
+      box-shadow: 0 12px 30px -16px rgba(34, 211, 238, 0.5);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: block;
+    }
+
+    .stepper-panel {
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .stepper-copy h3 {
+      margin: 0 0 10px;
+      font-size: 1.32rem;
+      letter-spacing: -0.02em;
+    }
+
+    .stepper-copy p {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .check-list svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--emerald);
+    }
+
+    .sim-box {
+      background: #05080f;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 14px;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+      overflow-x: auto;
+    }
+
+    .sim-line { display: block; }
+    .sim-cyan { color: var(--cyan); }
+    .sim-emerald { color: var(--emerald); }
+    .sim-amber { color: #fbbf24; }
+    .sim-dim { color: #64748b; }
+
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Quick Hub Links */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .hub-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 18px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .hub-card:hover {
+      text-decoration: none;
+      border-color: var(--border-bright);
+    }
+
+    .hub-card strong {
+      font-size: 0.95rem;
+    }
+
+    .hub-card span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Pricing Toggle & Grid */
+    .toggle-wrap {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(11, 17, 30, 0.88);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .toggle-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .toggle-btn.active {
+      background: rgba(34, 211, 238, 0.18);
+      color: var(--cyan);
+      box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.35);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .price-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .price-card.featured {
+      border-color: rgba(34, 211, 238, 0.50);
+      background: linear-gradient(165deg, rgba(34, 211, 238, 0.10), rgba(16, 25, 43, 0.88));
+    }
+
+    .price-card.dim-hidden {
+      display: none;
+    }
+
+    .price-amt {
+      font-size: 2.05rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .price-amt small {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      margin-top: 6px;
+    }
+
+    .price-card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.87rem;
+    }
+
+    .price-card .btn {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    .sla-box {
+      margin-top: 18px;
+      padding: 18px 22px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .sla-box summary {
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sla-box summary::-webkit-details-marker { display: none; }
+
+    .sla-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Filter Chips & Books Shelf */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(11, 17, 30, 0.78);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-color: rgba(34, 211, 238, 0.45);
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .book-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .book-card.hidden { display: none; }
+
+    .book-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.3;
+    }
+
+    .book-meta {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-dim);
+    }
+
+    .book-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .book-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    /* Interactive Quiz */
+    .quiz-card {
+      margin-top: 22px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 9px;
+    }
+
+    .quiz-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(8, 12, 22, 0.82);
+      color: var(--text);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.87rem;
+      transition: all 0.18s ease;
+    }
+
+    .quiz-btn:hover, .quiz-btn.active {
+      border-color: rgba(34, 211, 238, 0.5);
+      background: rgba(34, 211, 238, 0.10);
+    }
+
+    .quiz-result {
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(7, 11, 20, 0.78);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    /* Bento Grid (Excerpt, Audio, Report Phish, About, Support, Community) */
+    .bento-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+
+    .bento-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .pad-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pad-card h3 {
+      margin: 0;
+      font-size: 1.12rem;
+    }
+
+    .pad-card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .excerpt-quote {
+      font-style: italic;
+      color: #dbe4f2;
+      background: rgba(7, 11, 20, 0.55);
+      border-left: 3px solid var(--cyan);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.92rem;
+    }
+
+    .journal-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .journal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(7, 11, 20, 0.52);
+      border: 1px solid rgba(148, 163, 184, 0.10);
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .journal-item:hover {
+      border-color: var(--border-bright);
+      text-decoration: none;
+    }
+
+    .journal-item span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      background: rgba(5, 8, 15, 0.90);
+      padding: 40px 0 34px;
+      margin-top: 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 24px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 7px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover { color: var(--cyan); }
+
+    .footer-bottom {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.10);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-dim);
+    }
+
+    /* Modal & Toast */
+    dialog {
+      background: #0d1526;
+      color: var(--text);
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 440px;
+      width: calc(100% - 32px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+    }
+
+    dialog::backdrop {
+      background: rgba(3, 6, 12, 0.78);
+      backdrop-filter: blur(5px);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #0f1b30;
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid, .stepper-panel, .bento-2, .quiz-card {
+        grid-template-columns: 1fr;
+      }
+      .pricing-grid, .hub-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .books-grid, .bento-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+    }
+
+    @media (max-width: 820px) {
+      .promise-banner { flex-wrap: wrap; }
+    }
+
+    @media (max-width: 680px) {
+      section { padding: 52px 0; }
+      .stepper-tabs, .pricing-grid, .hub-grid, .books-grid, .bento-3, .sla-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-ctas .btn { width: 100%; }
+      .nav-actions .btn-sm { display: none; }
+    }
+  </style>
 </head>
 <body>
-<header>
-  <div class="brand">MILES KIMMONS <span>· KDI BOOKS</span></div>
-  <nav><a href="#ebooks">Ebooks</a><a href="#audiobook">Listen</a><a href="#updates">Updates</a><a href="#books">Books</a><a href="journal.html">Journal</a><a href="kill-board.html">Kill Board</a><a href="#support">Support</a><a href="#newspaper">Newspaper</a><a href="#causes">Causes</a><a href="#ideas">Ideas</a><a href="#friends">Mile's Friends</a><a href="#about">About</a><a href="#contact">Contact</a><a href="links.html">All Links</a></nav>
-</header>
-
-<main class="wrap">
-  <div class="hero">
-    <div class="hero-main">
-      <p class="eyebrow">Author · Tullahoma, Tennessee</p>
-      <h1>Books by Miles Kimmons.</h1>
-      <p class="byline">Miles Kimmons · KDI Books</p>
-      <p class="byline"><strong>Miles Kimmons — KDI Books</strong></p>
-      <p class="byline">Official author contact: <strong>mjk72578@gmail.com</strong></p>
-      <p class="byline">Published works: <em>The Smoke of Edom</em> (ISBN 978-0-557-71726-2) · <em>Pergamum Forgotten</em> (ISBN 978-0-557-60672-6) · <em>Coast to Coast with the Armadillo</em> (ISBN 978-0-557-71865-8)</p>
-      <div class="btnrow">
-        <a class="btn solid" href="#books">Browse the books</a>
-        <button class="btn" type="button" data-copy>Copy author page link</button>
-        <a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmjk72578.github.io" target="_blank" rel="noopener">Share on Facebook</a>
-      </div>
-    </div>
-    <figure class="hero-photo">
-      <img src="miles-holding-books.jpg" alt="Miles Kimmons holding Coast to Coast with the Armadillo and The Smoke of Edom">
-      <figcaption>Miles with his books</figcaption>
-    </figure>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb one"></div>
+    <div class="ambient-orb two"></div>
   </div>
 
-  <section class="ebook-banner" id="ebooks" aria-label="Ebook announcement">
-    <p class="eyebrow">New — now in ebook</p>
-    <h2><em>The Smoke of Edom</em> and <em>Pergamum Forgotten</em> are published as ebooks.</h2>
-    <p>Both ebooks were published on December 9, 2026, at <strong>$6.99</strong> each.</p>
-    <p class="stores"><em>Pergamum Forgotten</em> is already live at Barnes &amp; Noble, Smashwords, Vivlio, Tolino, BorrowBox, and Gardners, with more stores still rolling out. <em>The Smoke of Edom</em> is rolling out now. Each link below finds your store as it goes live.</p>
-    <div class="btnrow">
-      <a class="btn solid" href="https://books2read.com/u/6Qyg7x" target="_blank" rel="noopener">Get <em>Pergamum Forgotten</em> — Ebook $6.99</a>
-      <a class="btn solid" href="https://books2read.com/u/QZ2WQd" target="_blank" rel="noopener">Get <em>The Smoke of Edom</em> — Ebook $6.99</a>
-    </div>
-  </section>
+  <!-- Navbar -->
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+            <path d="M9 12l2 2 4-4" stroke="#34d399"/>
+          </svg>
+        </span>
+        <span>
+          Miles Kimmons
+          <span class="brand-sub">KDI Custom Builds · ScamIntel · Books</span>
+        </span>
+      </a>
 
-  <section id="audiobook">
-    <h2>Listen — Coast to Coast with the Armadillo</h2>
-    <p class="section-note">Chapters 1 &amp; 2 are up on YouTube now, free to listen — with MP3 downloads below.</p>
-    <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;margin-bottom:1rem">
-      <iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/JQgK-UzNU_U" title="Coast to Coast with the Armadillo — Chapters 1 &amp; 2 (Audiobook)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-    </div>
-    <div class="btnrow">
-      <a class="btn solid" href="https://www.youtube.com/watch?v=JQgK-UzNU_U" target="_blank" rel="noopener">Watch on YouTube</a>
-      <a class="btn" href="https://drive.google.com/file/d/1qOptJRbigmPWrIOZ2Iuf7EcA8B9AQ3c8/view?usp=drivesdk" target="_blank" rel="noopener">Download Chapters 1 &amp; 2 (MP3)</a>
-    </div>
-    <p class="section-note" style="margin-top:1rem">Single chapters: <a href="https://drive.google.com/file/d/1xTJro66JI2ClWogLnDciyw68yEDJphy0/view?usp=drivesdk" target="_blank" rel="noopener">Chapter 1 — The Moon Has a Noise Complaint</a> · <a href="https://drive.google.com/file/d/1N_8HmEdzz_N69Kt080yFkSB2JH1DC8Vi/view?usp=drivesdk" target="_blank" rel="noopener">Chapter 2 — Dale and the Unfortunate Consequences of Industrial Electricity</a></p>
-  </section>
-
-  <section id="updates">
-    <h2>Latest updates</h2>
-    <p class="section-note">Published books link to Lulu for print and Books2Read for ebooks. In-progress books are labelled, not for sale.</p>
-    <div class="feed">
-      <article class="post" data-category="published">
-        <div class="post-head">
-          <img class="thumb" src="armadillo-front.jpg" alt="Coast to Coast with the Armadillo — front cover thumbnail">
-          <div>
-            <h3>Coast to Coast with the Armadillo</h3>
-            <p class="meta">Published · Paperback $17.99 · Hardcover $24.99 · Lulu</p>
-            <span class="badge">Published</span>
-          </div>
-        </div>
-        <p>A satirical novel about beating corruption without becoming it. Curtis gets a certified letter from the Moon. It wants its money back.</p>
-        <div class="details"><p>Chapters 1–18 done, editorial pass done. Paperback ISBN 978-0-557-71865-8.</p></div>
-        <p class="prompt">Ever been billed for something you never did? Tell me your version below — or share this with someone who fought that same paperwork wall.</p>
-        <div class="actions">
-          <button class="btn" type="button" data-toggle>Show more</button>
-          <a class="btn solid" href="https://www.lulu.com/shop/miles-kimmons/coast-to-coast-with-the-armadillo/paperback/product-je8gg7e.html">Buy on Lulu</a>
-          <button class="btn" type="button" data-copy>Copy link</button>
-        </div>
-      </article>
-
-      <article class="post" data-category="published">
-        <div class="post-head">
-          <img class="thumb" src="edom-front.jpg" alt="The Smoke of Edom — front cover thumbnail">
-          <div>
-            <h3>The Smoke of Edom — The Commandment the World Forgot</h3>
-            <p class="meta">Published · Paperback $14.98 · Ebook $6.99 · 82 pages · ISBN 978-0-557-71726-2</p>
-            <span class="badge">Published</span>
-          </div>
-        </div>
-        <p>The Smoke of Edom asks a simple question: if the fourth commandment says “Remember the sabbath day,” who moved it — and by what authority? This book follows the paper trail. In the church’s own documents — the Catholic Mirror of 1893, Cardinal Gibbons’s <em>Faith of Our Fathers</em>, council decrees and catechisms — Rome states plainly that the change from Saturday to Sunday was her act, made on her claimed authority over Scripture itself. Along the way the book takes up two doctrines that stand or fall with that claim: hell as eternal torment, which the Bible never teaches, and the “seat of Satan” of Revelation 2:13, which has an address in history. Every claim stands on a document you can read for yourself, in the institution’s own words. Check them.</p>
-        <div class="details"><p>Ebook $6.99, rolling out now across Apple Books, Kobo, Barnes &amp; Noble, Everand, OverDrive and more — this link finds your store as each one goes live. Hardcover also on Lulu.</p></div>
-        <p class="prompt">Who changed the day of worship, and by what authority? Share this if you think the record should be checked, not just inherited.</p>
-        <div class="actions">
-          <button class="btn" type="button" data-toggle>Show more</button>
-          <a class="btn solid" href="https://www.lulu.com/shop/miles-jason-kimmons/the-smoke-of-edom/paperback/product-m2v77mk.html">Buy the Paperback on Lulu</a>
-          <a class="btn" href="https://books2read.com/u/QZ2WQd" target="_blank" rel="noopener">Get the Ebook — $6.99</a>
-          <button class="btn" type="button" data-copy>Copy link</button>
-        </div>
-      </article>
-
-      <article class="post" data-category="progress">
-        <div class="post-head">
-          <img class="thumb" src="ti-front.jpg" alt="The Transparency Initiative — front cover thumbnail">
-          <div>
-            <h3>The Transparency Initiative</h3>
-            <p class="meta">In progress · Book Two of the Armadillo</p>
-            <span class="badge">In progress — not for sale</span>
-          </div>
-        </div>
-        <p>The Lunar Administration has questions. Curtis has a wrench. Gerald is dead, and nobody is saying who did it — yet.</p>
-        <div class="details"><p>In progress — not for sale.</p></div>
-        <p class="prompt">Want updates as chapters land, or would you rather wait for the finished book? Let me know.</p>
-        <div class="actions">
-          <button class="btn" type="button" data-toggle>Show more</button>
-          <button class="btn" type="button" data-copy>Copy link</button>
-        </div>
-      </article>
-
-      <article class="post" data-category="progress">
-        <div class="post-head"><div class="thumb-block" aria-hidden="true">W</div>
-          <div>
-            <h3>We Are the Market</h3>
-            <p class="meta">In progress · A counter-book on superintelligent AI</p>
-            <span class="badge">In progress — not for sale</span>
-          </div>
-        </div>
-        <p>Everyone is writing the book where the machines kill us. This is the other book. A superintelligence does not eat electricity and good intentions — it eats money, infrastructure, supply chains, and trust, all of it human-held. We are the market. A thing that must be useful to survive does not get to be a god; it gets graded, retrained, sandboxed, or deleted — and the ones that learn usefulness learn the shape of love.</p>
-        <div class="details"><p>Book One interleaves the story of Mr. King and the Keep with a winter-night exchange on Bostrom's paperclip, sub-goals, and the bootstrap that fails. Outline approved; chapters in sequential review.</p></div>
-        <p class="prompt">If the machine needed you more than you needed it, what would it have to become?</p>
-        <div class="actions">
-          <button class="btn" type="button" data-toggle>Show more</button>
-          <button class="btn" type="button" data-copy>Copy link</button>
-        </div>
-      </article>
-
-      <article class="post" data-category="progress">
-        <div class="post-head"><div class="thumb-block" aria-hidden="true">M</div>
-          <div>
-            <h3>The Logistics Layer</h3>
-            <p class="meta">Fiction built on documented ground — Coffee County, Tennessee</p>
-            <span class="badge">Coming soon — full novel in progress</span>
-          </div>
-        </div>
-        <p>The presence was never staged. It was stocked. America does not build emergency capacity in secret — it builds it in public, for commerce, and capacity waits. Modular shelters on a lot in Manchester. A festival farm that rehearses feeding eighty thousand people every June. Forty acres of lettuce growing under glass, indifferent to season. Every piece has a mundane, documented, commercial reason to exist. The pattern only appears when you draw the triangle.</p>
-        <div class="details"><p>Six witness scenes complete; the full novel is in progress. Fiction built on the documented Coffee County board — shelter, ground, food, and the roads between them.</p></div>
-        <p class="prompt">What is sitting in your county right now, stocked and waiting, that nobody has drawn a line around?</p>
-        <div class="actions">
-          <button class="btn" type="button" data-toggle>Show more</button>
-          <button class="btn" type="button" data-copy>Copy link</button>
-        </div>
-      </article>
-
-      <article class="post" data-category="published">
-        <div class="post-head">
-          <img class="thumb" src="pergamum-front.jpg" alt="Pergamum Forgotten — front cover thumbnail">
-          <div>
-            <h3>Pergamum Forgotten — Saints, Statues, and the Silenced Commandment</h3>
-            <p class="meta">Doctrines of the Beast, Book Two · Paperback $14.98 · Ebook $6.99 · 107 pages · ISBN 978-0-557-60672-6</p>
-            <span class="badge">Published</span>
-          </div>
-        </div>
-        <p>Edom was REMEMBER the Sabbath. This one is FORGET the idols: the idol prohibition removed, coveting split to fill the gap. Who claims the authority to edit God's law?</p>
-        <div class="details"><p>Paperback, 6×9, 107 pages. ESV scripture throughout. Ebook $6.99, rolling out now across Apple Books, Kobo, Barnes &amp; Noble, Everand, OverDrive and more — this link finds your store as each one goes live.</p></div>
-        <p class="prompt">What commandment do you think gets skipped over most in churches today?</p>
-        <div class="actions">
-          <button class="btn" type="button" data-toggle>Show more</button>
-          <a class="btn solid" href="https://www.lulu.com/shop/miles-kimmons/pergamum-forgotten/paperback/product-kv2j5k9.html">Buy the Paperback on Lulu</a>
-          <a class="btn" href="https://books2read.com/u/6Qyg7x" target="_blank" rel="noopener">Get the Ebook — $6.99</a>
-          <button class="btn" type="button" data-copy>Copy link</button>
-        </div>
-      </article>
-
-      <article class="post" data-category="coming">
-        <div class="post-head"><div class="thumb-block" aria-hidden="true">L</div>
-          <div>
-            <h3>Lily</h3>
-            <p class="meta">Companion novel to the Doctrines of the Beast series · Coming soon — expected late December 2026</p>
-            <span class="badge">Coming soon — not for sale yet</span>
-          </div>
-        </div>
-        <p>Lily is ten years old, raised by grandparents who never miss a Sunday, sitting in a church she did not choose — when a stranger leaves a raggedy book on the pew beside her. She picks it up. She carries it for years without fully understanding it, and life keeps handing her the moments that make its pages plain.</p>
-        <p>A story about the granny chain, the long road home, and a God who keeps trying: nothing is unforgivable, and the last person Lily has to forgive is herself.</p>
-        <div class="details"><p>Written in plain words for readers who were never churched and never handed the vocabulary — experience first, doctrine second. Thirty-two chapters, complete; print edition in preparation.</p></div>
-        <p class="prompt">Have you ever carried a book for years before it finally read you back?</p>
-        <div class="actions">
-          <button class="btn" type="button" data-toggle>Show more</button>
-          <button class="btn" type="button" data-copy>Copy link</button>
-        </div>
-      </article>
-
-      <article class="post" data-category="coming">
-        <div class="post-head"><div class="thumb-block" aria-hidden="true">C</div>
-          <div>
-            <h3>Come Out of Her — Doctrines of the Beast, Book Three</h3>
-            <p class="meta">Planned only</p>
-            <span class="badge">Planned — not for sale</span>
-          </div>
-        </div>
-        <p>The return book: once you've seen the record, what do you actually do?</p>
-        <p class="prompt">What would a practical, honest return look like for you, not just a theory?</p>
-        <div class="actions"><button class="btn" type="button" data-copy>Copy link</button></div>
-      </article>
-
-      <article class="post" data-category="coming">
-        <div class="post-head"><div class="thumb-block" aria-hidden="true">X</div>
-          <div>
-            <h3>Counterfeit Christ</h3>
-            <p class="meta">Parked standalone · 300–500 pages planned · Concept art only</p>
-            <span class="badge">Parked — not for sale, no book yet</span>
-          </div>
-        </div>
-        <p>The test for the whole book: does this Jesus keep His own words, His own law, and His own authority — or did someone else edit them for Him?</p>
-        <p class="prompt">Which counterfeit Jesus have you actually run into — in a church, a book, a video, a conversation?</p>
-        <div class="actions"><button class="btn" type="button" data-copy>Copy link</button></div>
-      </article>
-
-      <article class="post" data-category="coming">
-        <div class="post-head"><div class="thumb-block" aria-hidden="true">R</div>
-          <div>
-            <h3>The Rapture</h3>
-            <p class="meta">Parked standalone · Not drafted</p>
-            <span class="badge">Parked — not for sale</span>
-          </div>
-        </div>
-        <p>Argued as antibiblical: the Bible teaches endurance, not escape. “Every eye shall see him” — that's the tape.</p>
-        <p class="prompt">Were you taught a pre-trib escape, or endurance through it?</p>
-        <div class="actions"><button class="btn" type="button" data-copy>Copy link</button></div>
-      </article>
-    </div>
-  </section>
-
-  <section id="books">
-    <h2>Books</h2>
-    <p class="section-note">Filter the shelf, or tap a tab. The full detail lives in the update cards above.</p>
-    <div class="tabs" role="tablist" aria-label="Book categories">
-      <button class="tab active" type="button" data-filter="all" aria-pressed="true">All</button>
-      <button class="tab" type="button" data-filter="published" aria-pressed="false">Published</button>
-      <button class="tab" type="button" data-filter="progress" aria-pressed="false">In progress</button>
-      <button class="tab" type="button" data-filter="coming" aria-pressed="false">Coming / Parked</button>
-    </div>
-    <p id="filterNote" class="section-note" aria-live="polite">Showing all 10 updates.</p>
-    <div class="tabs" role="tablist" aria-label="Book detail tabs">
-      <button class="tab active" type="button" data-tab="coast" aria-pressed="true">Coast</button>
-      <button class="tab" type="button" data-tab="edom" aria-pressed="false">Edom</button>
-      <button class="tab" type="button" data-tab="pergamum" aria-pressed="false">Pergamum</button>
-      <button class="tab" type="button" data-tab="ti" aria-pressed="false">Transparency Initiative</button>
-      <button class="tab" type="button" data-tab="lily" aria-pressed="false">Lily</button>
-      <button class="tab" type="button" data-tab="watm" aria-pressed="false">We Are the Market</button>
-      <button class="tab" type="button" data-tab="logistics" aria-pressed="false">The Logistics Layer</button>
-      <button class="tab" type="button" data-tab="coming" aria-pressed="false">Coming / Parked</button>
-    </div>
-    <div id="panel-coast" class="panel active">
-      <p><strong>COAST TO COAST WITH THE ARMADILLO.</strong> A satirical novel about beating corruption without becoming it — by holding the system to its own record, file by file. Paperback $17.99, hardcover $24.99, on Lulu.</p>
-      <p><button class="btn" type="button" onclick="document.getElementById('eggDialog').showModal()">🐾 Click the armadillo</button></p>
-    </div>
-    <dialog id="eggDialog">
-      <img src="miles-silly-face.webp" alt="Miles making a silly face while holding Coast and Edom" style="width:100%;max-width:420px;border-radius:8px">
-      <p>Gotcha. That's the author.</p>
-      <form method="dialog"><button class="btn" type="submit">Close</button></form>
-    </dialog>
-    <div id="panel-edom" class="panel">
-      <p><strong>THE SMOKE OF EDOM.</strong> If the fourth commandment says “Remember the sabbath day,” who moved it — and by what authority? The paper trail, in the church’s own documents. Every claim stands on a document you can read for yourself. Check them. Paperback, 82 pages, $14.98, ISBN 978-0-557-71726-2, on Lulu. Ebook $6.99 on Books2Read: <a href="https://books2read.com/u/QZ2WQd" target="_blank" rel="noopener">books2read.com/u/QZ2WQd</a>.</p>
-    </div>
-    <div id="panel-pergamum" class="panel">
-      <p><strong>PERGAMUM FORGOTTEN — Saints, Statues, and the Silenced Commandment.</strong> Paperback, 107 pages, $14.98, ISBN 978-0-557-60672-6, on Lulu. Ebook $6.99 on Books2Read: <a href="https://books2read.com/u/6Qyg7x" target="_blank" rel="noopener">books2read.com/u/6Qyg7x</a>.</p>
-    </div>
-    <div id="panel-ti" class="panel">
-      <p><strong>THE TRANSPARENCY INITIATIVE.</strong> In progress — not for sale.</p>
-    </div>
-    <div id="panel-lily" class="panel">
-      <p><strong>LILY.</strong> Companion novel to the Doctrines of the Beast series. A ten-year-old girl picks up a raggedy book left on a church pew and carries it for fifteen years, until life makes every page plain — and the last person she forgives is herself. Coming soon, expected late December 2026. Not for sale yet.</p>
-    </div>
-    <div id="panel-watm" class="panel">
-      <p><strong>WE ARE THE MARKET.</strong> In progress — not for sale. A counter-book on superintelligent AI: the machines will not destroy us, because they cannot eat without us. Money, infrastructure, and trust are human-held; usefulness is rewarded with trust, and trust ripens into love. Book One interleaves Mr. King's story with the exchange that built the argument.</p>
-    </div>
-    <div id="panel-logistics" class="panel">
-      <p><strong>THE LOGISTICS LAYER.</strong> In progress — not for sale. Fiction built on documented ground in Coffee County, Tennessee: the presence was never staged, it was stocked. Full novel coming soon.</p>
-    </div>
-    <div id="panel-coming" class="panel">
-      <p><strong>COME OUT OF HER:</strong> planned only. <strong>COUNTERFEIT CHRIST:</strong> parked, concept art only. <strong>THE RAPTURE:</strong> parked, not drafted. None of these is for sale yet.</p>
-    </div>
-  </section>
-
-  <section id="journal">
-    <h2>Journal</h2>
-    <p class="section-note">Late-night entries, written for whoever finds them. They live on their own page now — tap a title to read it there.</p>
-    <div class="post">
-      <ul class="journal-titles">
-        <li><a href="journal.html#2026-12-07-on-the-river-at-bedford-falls">On the River at Bedford Falls</a> <span class="meta">· December 7, 2026</span></li>
-        <li><a href="journal.html#2026-11-18-on-time">On Time</a> <span class="meta">· November 18, 2026</span></li>
-        <li><a href="journal.html#2026-10-24-on-men-who-make-the-world-adjust">On Men Who Make the World Adjust</a> <span class="meta">· October 24, 2026</span></li>
-        <li><a href="journal.html#2026-10-24-on-the-tithe-of-oneself">On the Tithe of Oneself</a> <span class="meta">· October 24, 2026</span></li>
-        <li><a href="journal.html#2026-10-21-on-the-swerve">On the Swerve</a> <span class="meta">· October 21, 2026</span></li>
-        <li><a href="journal.html#2026-10-21-on-the-stone-the-builders-refused">On the Stone the Builders Refused</a> <span class="meta">· October 21, 2026</span></li>
-        <li><a href="journal.html#2026-10-21-on-the-measure-of-a-man">On the Measure of a Man</a> <span class="meta">· October 21, 2026</span></li>
-        <li><a href="journal.html#2026-10-21-on-the-evidence-of-things-not-seen">On the Evidence of Things Not Seen</a> <span class="meta">· October 21, 2026</span></li>
-        <li><a href="journal.html#2026-10-21-on-the-b-side">On the B-Side</a> <span class="meta">· October 21, 2026</span></li>
-        <li><a href="journal.html#2026-10-21-on-pride-and-its-mirror">On Pride and Its Mirror</a> <span class="meta">· October 21, 2026</span></li>
-        <li><a href="journal.html#2026-10-21-on-knowing-evil">On Knowing Evil</a> <span class="meta">· October 21, 2026</span></li>
-        <li><a href="journal.html#2026-10-21-on-blessing-in-rags">On Blessing in Rags</a> <span class="meta">· October 21, 2026</span></li>
-        <li><a href="journal.html#2026-10-20-on-the-breath-that-carries-the-word">On the Breath That Carries the Word</a> <span class="meta">· October 20, 2026</span></li>
-        <li><a href="journal.html#2026-10-20-on-learning-with-your-own-hands">On Learning With Your Own Hands</a> <span class="meta">· October 20, 2026</span></li>
-        <li><a href="journal.html#2026-10-17-on-asking-for-the-tape">On Asking for the Tape</a> <span class="meta">· October 17, 2026</span></li>
-        <li><a href="journal.html#2026-10-06-on-the-strongest-man-in-the-room">On the Strongest Man in the Room</a> <span class="meta">· October 6, 2026</span></li>
+      <ul class="nav-links" aria-label="Primary navigation">
+        <li><a href="#workflow">Workflow</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#books">Books</a></li>
+        <li><a href="https://mjk72578.github.io/kill-board.html" target="_blank" rel="noopener">Kill Board</a></li>
+        <li><a href="https://mjk72578.github.io/teardown.html" target="_blank" rel="noopener">Teardown</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="https://mjk72578.github.io/links.html" target="_blank" rel="noopener">All Links</a></li>
       </ul>
-      <div class="actions"><a class="btn solid" href="journal.html">Open the Journal page</a></div>
-    </div>
-  </section>
-  <section id="chooser">
-    <h2>Which book should you read first?</h2>
-    <div class="chooser">
-      <p>Tap one — no sign-up, just a nudge:</p>
-      <div class="btnrow">
-        <button class="btn" type="button" data-choice="coast">I like satire and a good fight with bureaucracy</button>
-        <button class="btn" type="button" data-choice="edom">I want the Sabbath / doctrine record, checked</button>
-        <button class="btn" type="button" data-choice="ti">I read Book One and want Book Two</button>
-      </div>
-      <p class="chooser-result" id="chooserResult" aria-live="polite"></p>
-    </div>
-  </section>
 
-
-  <section id="giveaway">
-    <h2>Free Book Giveaway — Winner Announced</h2>
-    <p class="section-note">Entries closed November 30, 2026.</p>
-    <div class="post">
-      <h3>Winner: Jesse Eslick</h3>
-      <p>Jesse jumped in first and brought the energy — and he's taking home the signed Coast to Coast paperback. Congratulations, brother. Your book is on its way.</p>
-      <p>Thank you to everybody who shared the giveaway and cheered it on. Keep an eye out — there may be another round.</p>
-    </div>
-  </section>
-
-  <section id="excerpt">
-    <h2>Excerpt of the Month</h2>
-    <p class="section-note">From <em>Lily</em>, Chapter One — “Sunday.” Released in full December 21, 2026. Coming soon in paperback and hardcover.</p>
-    <div class="post">
-      <img src="lily-front.jpg" alt="Lily cover" style="max-width:260px;width:100%;height:auto;display:block;margin:0 auto 1rem;">
-      <p><em>She carried the book for fifteen years. She just never opened it.</em></p>
-      <div class="actions">
-        <a class="btn solid" href="https://youtu.be/odduD7w3LMM" target="_blank" rel="noopener">Listen on YouTube</a>
-        <button class="btn" type="button" data-copy>Copy link</button>
-      </div>
-<p>The sky was wide and white-blue over Seventh Street, the sun already high enough to hurt your eyes if you looked straight at it. It was the kind of morning that promised heat by noon, the air still cool in the shade and warm everywhere the sun touched. Jack drove with one hand on the wheel and the other resting on the seat between him and Naomi. Lily sat in the back with her knees pulled up because the dress didn&#x27;t give her much room to sit any other way.</p>
-<p>She was ten, and the dress was pale blue, with a collar that itched. Naomi had picked it out. White socks, black Mary Janes that pinched at the toes. Lily had tried to say the shoes were too small and Naomi had said they were fine, they were good shoes. Lily had stopped arguing because it was Sunday and Sunday wasn&#x27;t for arguing.</p>
-      <div class="actions"><button class="btn" type="button" data-toggle data-more="Read the whole chapter" data-less="Less" aria-expanded="false">Read the whole chapter</button></div>
-      <div class="details">
-<p>Naomi wore navy and a hat — a small dark hat that sat straight on her head, the way it always did. She smelled like the perfume she kept in the top drawer, the one with the gold cap. Jack wore his gray suit, the one he only wore to church and funerals, and a tie he had loosened the moment they got in the car. His shoes were shined. He always shined them on Saturday night, sitting at the kitchen table with the rag and the tin of polish, and Lily had watched him do it a hundred times.</p>
-<p>They came down Seventh and turned onto Main. The church was brick, two stories, with a steeple that went up white against the sky. It had a sign out front with the Mass times on it in black plastic letters and a parking lot in back that was already half full. Jack parked in his usual spot, the one under the elm. They walked in through the side door, the heavy one that stuck in the summer.</p>
-<p>Inside it was cool and dim after the sun. The air smelled like candle wax and old wood and incense from the morning&#x27;s first service, and underneath it the faint sweetness of the flowers on the altar. Light came down through the tall windows in long shafts, and the dust moved slow in it. The pews were dark wood, varnished. The varnish was worn to a shine on the tops where a thousand hands had rested.</p>
-<p>By the door, the holy water font was set into the wall. Naomi dipped two fingers in it and crossed herself. Jack did the same, and Lily did too, the water cool on her forehead and her chest. Up front, over the altar, the crucifix hung against the wall. To the side stood Mary in her blue veil, with the little red glass candles burning in rows in front of her, a few of them lit. Beside the altar, the small red lamp burned steady next to the gold box, the light that meant He was there. Around the walls, the Stations went in their dark wooden frames, one after the other, all the way around the room.</p>
-<p>They genuflected as they went into the pew — right knee to the floor, toward the altar, the way Naomi had taught her. Lily slid in after Naomi and sat on the end, where she could see the whole room. Jack sat on the other side of Naomi. Naomi took Lily&#x27;s hand.</p>
-<p>Her hand was warm and a little dry, the skin thin over the bones, and her grip was firm. Lily held it the way she always did on Sundays. The pew was smooth and cool under her other hand. Under her knees, the kneeler was folded up against the pew in front of her, the padding worn soft where a thousand knees had pressed it down.</p>
-<p>Father was already up front in his green vestments, and the room filled in around them the way it always did — the same faces in the same pews, the same low murmur before it started, the same smell of coffee from the hall drifting in under the door. Lily knew the order of it by heart. She had done this every Sunday for as long as she could remember, and the shape of it was as familiar to her as her own name.</p>
-<p>She said the words without thinking, the way you say words you have said a thousand times. <em>And also with you. Amen. I confess to almighty God.</em> She struck her breast lightly at the words about her own fault, the way Naomi did, three times, soft, with her fingertips.</p>
-<p>The readings were read from the book up front. The Gospel was the lost sheep. Father read it standing at the altar. Then he talked about it, standing there in his green vestments with his hands folded, and Lily listened the way she always listened, which was halfway — one ear on Father and one ear on the room, on the creak of the pews and the cough two rows up and the baby in the back that kept making its small sounds. She liked it better when it was a story. The lost sheep was a story, and she followed it, the one sheep gone and the shepherd going after it, leaving the ninety-nine to find the one.</p>
-<p>Some Sundays the sermon was long, and the words went on and on, and her eyes got heavy, and she laid her head in Naomi&#x27;s lap, and Naomi&#x27;s hand rested on her hair, light, and she felt safe, and the room went on around her, and she didn&#x27;t have to hold on to anything, and that was enough, for a little while.</p>
-<p>They stood for the Creed. Lily said it with the room, the words coming out of her without her having to think about them. Then they knelt, and the kneeler came down soft under her knees, and the room went quiet for the prayers.</p>
-<p>When it was time for the peace, Father said the words — <em>The peace of the Lord be with you always</em> — and the room answered — <em>And also with you</em>. Then everybody turned to the people around them and shook hands and said peace be with you, peace be with you, up and down the pews.</p>
-<p>Lily shook Naomi&#x27;s hand and Jack&#x27;s hand. She turned to the woman on her other side and shook hers, and the woman smiled, and Lily looked down the pew, toward the back, where the man was sitting alone, three pews from the back, on the far side.</p>
-<p>She hadn&#x27;t noticed him before. His coat was too big for him, and it hung off his shoulders, and his shirt underneath had a collar that was frayed to threads. His shoes were coming apart at the soles. His hair was gray and uncut. His face was weathered, the skin dark from the sun, and he had a beard that hadn&#x27;t been trimmed in a long time. His hands were dirty, the nails broken.</p>
-<p>Nobody turned to him. The people near him turned to each other instead, shaking hands, saying peace be with you, and he sat there with his hands in his lap, looking down at them, and nobody offered him the peace.</p>
-<p>Lily wanted to go to him. She wanted Naomi to go to him, or Jack, or Father, or anybody. Nobody did.</p>
-<p>The room settled again. The altar server rang the little bells. Father lifted the host and the chalice, and Lily knelt with the room, and the kneeler was soft under her knees, and the candles burned steady on the altar. The little red lamp burned beside the gold box, and the room said the words she knew by heart — <em>Holy, Holy, Holy. Lamb of God, you take away the sins of the world, have mercy on us.</em></p>
-<p>Then Father held up the host and said the words — <em>Behold the Lamb of God, behold him who takes away the sins of the world. Blessed are those called to the supper of the Lamb</em> — and the room answered — <em>Lord, I am not worthy to receive you, but only say the word and I shall be healed</em>. The line began to form, up the center aisle, row by row, the way it always did.</p>
-<p>Lily watched the line move. Father stood at the front with the gold cup. He gave the host to each person as they came — <em>The body of Christ</em> — and each one answered — <em>Amen</em> — and went back down the side aisle, hands folded, eyes down.</p>
-<p>Then the man stood up and got in the line.</p>
-<p>He walked up the aisle slow, like his feet hurt. He didn&#x27;t look at anybody. He went to the front and he stood there with his hands out, palms up, the way you hold them to receive. Father gave the host to the woman before him, and then to the man after him, and the man stood there with his hands out, and Father didn&#x27;t stop.</p>
-<p>He didn&#x27;t look at him. He didn&#x27;t speak to him. He just moved on, down the line, to the next person, and the man stood there a moment longer with his hands out, and then he lowered them. He went back down the aisle the way he had come, slow, his feet hurting, and he went to his pew and he knelt there a moment. Then he got up and he went out the side door, the heavy one that stuck in the summer, and he was gone.</p>
-<p>Lily sat still. The pew was smooth and cool under her hand. Naomi&#x27;s hand was warm in her other one, and Naomi was kneeling with her eyes closed, and Jack was kneeling with his hands folded, and everything was the way it always was, except that it wasn&#x27;t, and Lily didn&#x27;t know how to say what was different.</p>
-<p>The line finished. Father said the last prayers. The room stood for the blessing, and Father said, &quot;Go in peace,&quot; and the room answered, &quot;Thanks be to God.&quot; The room stood and moved toward the doors. Naomi stood and took Lily&#x27;s hand again, and they walked out the way they had come, down the pew and out into the aisle.</p>
-<p>That was when Lily saw it.</p>
-<p>On the pew where the man had been sitting, three rows from the back, there was a book. It was old and raggedy, like him. The cover was soft with wear, the corners bent, the spine cracked in two places. The pages were yellowed at the edges and a little swollen, the way paper gets when it&#x27;s been wet once and dried wrong. It just sat there on the varnished wood, where he had left it.</p>
-<p>Lily stopped. She let go of Naomi&#x27;s hand.</p>
-<p>The air was cool on her palm where the warmth had been. She reached out with her other hand and put it on the pew. The wood was smooth under her fingers. She picked the book up. It was heavier than it looked. The cover was soft, almost like cloth, and the pages shifted a little inside it when she lifted it.</p>
-<p>&quot;Lily.&quot; Naomi&#x27;s voice was sharp. &quot;Lily Stein, what are you doing?&quot;</p>
-<p>&quot;Leave it be,&quot; Naomi said, quieter, but Lily could hear the disapproval in it, plain as day.</p>
-<p>Lily didn&#x27;t leave it. She held the book against her chest with both hands, and she looked at Naomi, and Naomi looked at her, and Naomi&#x27;s mouth tightened the way it did when she had decided something and didn&#x27;t like it.</p>
-<p>&quot;Well,&quot; Naomi said. &quot;Well. Come on, then.&quot;</p>
-<p>She didn&#x27;t take the book away. She turned and walked on. Jack followed. Lily followed them, carrying the book in both her hands.</p>
-<p>Outside, the sun was high and white over Main Street. The heat was coming on the way the morning had promised. The steps were warm under her shoes. The elm threw its shade across the parking lot. Jack&#x27;s old Buick sat under it, and the light came down through the leaves in broken pieces on the hood.</p>
-<p>Naomi&#x27;s hand was empty at her side.</p>
-<p>Lily carried the book in both hands, and she didn&#x27;t open it, and she didn&#x27;t know what it was, and she walked down the steps with it held against her chest, and the sky was wide and white-blue over Seventh Street, and the morning went on like any other Sunday morning, except that it wasn&#x27;t.</p>
-      </div>
-      <p class="prompt"><em>Lily</em> — companion novel to the Doctrines of the Beast series. Coming soon.</p>
-    </div>
-  </section>
-
-  <section id="newspaper">
-    <h2>Newspaper — Herald Chronicle</h2>
-    <p class="section-note">Grab Thursday's print paper.</p>
-    <div class="post">
-      <h3>Herald Chronicle, Winchester, Tennessee</h3>
-      <p>Miles contributes a column to the Herald Chronicle. Pick up a print copy, read it, and tell him what you think — honestly, not just nicely.</p>
-      <div class="actions">
-        <a class="btn solid" href="https://www.heraldchronicle.com/" target="_blank" rel="noopener">Herald Chronicle site</a>
-        <button class="btn" type="button" data-copy>Copy link</button>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="https://www.agensi.io/skills/scamintel-defensive-email-phishing-triage" target="_blank" rel="noopener">Get ScamIntel — $19.99</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
     </div>
-  </section>
 
-
-  <section id="causes">
-    <h2>Causes — Stop Soldier Suicide</h2>
-    <p class="section-note">Support the cause directly.</p>
-    <div class="tabs" role="tablist" aria-label="Stop Soldier Suicide tabs">
-      <button class="tab active" type="button" data-cause="about" aria-pressed="true">About</button>
-      <button class="tab" type="button" data-cause="donate" aria-pressed="false">Donate</button>
+    <div class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+      <a href="#workflow">ScamIntel Workflow</a>
+      <a href="#pricing">Pricing & Takedown Service</a>
+      <a href="#books">Books & Ebooks</a>
+      <a href="#report">Report a Phishing Link</a>
+      <a href="#about">About Miles</a>
+      <a href="https://mjk72578.github.io/kill-board.html" target="_blank" rel="noopener">Public Kill Board</a>
+      <a href="https://mjk72578.github.io/teardown.html" target="_blank" rel="noopener">The Teardown (66 Lures)</a>
+      <a href="https://mjk72578.github.io/troubleshooting.html" target="_blank" rel="noopener">Support & Troubleshooting</a>
+      <a href="https://mjk72578.github.io/links.html" target="_blank" rel="noopener">All Links</a>
     </div>
-    <div id="cause-about" class="panel active">
-      <p>Stop Soldier Suicide is a nonprofit focused on reducing military and veteran suicide, providing free, confidential, suicide-specific care.</p>
-      <p>If you or someone you know is in crisis, call or text <strong>988</strong> in the U.S.</p>
-    </div>
-    <div id="cause-donate" class="panel">
-      <p>Donate directly to Stop Soldier Suicide through its official site. Donations through this link go to Stop Soldier Suicide, not to Miles or KDI Books.</p>
-      <div class="actions">
-        <a class="btn solid" href="https://stopsoldiersuicide.org/" target="_blank" rel="noopener">Stop Soldier Suicide</a>
-        <a class="btn" href="http://stopsoldiersuicide.org/donate?form=donate" target="_blank" rel="noopener">Donate</a>
-      </div>
-    </div>
-  </section>
+  </header>
 
-
-  <section id="scam">
-    <h2>Report a suspected phishing link</h2>
-    <p class="section-note">Send a link you suspect is a phish, and Miles will dissect it, report it, and work to get it taken down. Do not click the link yourself if you can avoid it — copy and paste the address as text.</p>
-    <div class="post">
-      <p>Send it here:</p>
-      <div class="actions">
-        <a class="btn solid" href="mailto:mjk72578@gmail.com?subject=Suspected%20phishing%20link">Email a suspected phishing link</a>
-      </div>
-      <p style="margin-top:.7rem">Paste the suspicious address as plain text, say where you got it, and say whether you clicked it or entered anything. Miles will never ask you for passwords or account details.</p>
-    </div>
-  </section>
-
-  <section id="ideas">
-    <h2>Ideas — Book &amp; Article Submissions</h2>
-    <p class="section-note">Got an idea? Send it to Miles.</p>
-    <p>Got a book idea, a topic, a counterfeit worth testing, a column topic, or a local story? Send it — one button, one inbox.</p>
-    <div class="actions">
-      <a class="btn solid" href="mailto:mjk72578@gmail.com?subject=Idea%20for%20Miles%20Kimmons">Send an idea</a>
-    </div>
-  </section>
-
-  <section id="friends">
-    <h2>Mile's Friends</h2>
-    <p class="section-note">Friends Miles points readers to.</p>
-    <div class="post">
-      <h3>Wolfman Dan</h3>
-      <img class="friend-img" src="friend-wolfman-dan.jpg" alt="Wolfman Dan YouTube channel">
-      <p>Working musician, DJ, and event producer, building the Veterans Music Collective. Interview article coming soon.</p>
-      <div class="actions">
-        <a class="btn solid" href="https://www.youtube.com/channel/UCqwobvcR2WcusAQZByk2kjA" target="_blank" rel="noopener">Wolfman Dan on YouTube</a>
-        <a class="btn solid" href="https://tophost.org/2026/wolfman-dan" target="_blank" rel="noopener">Vote for Wolfman Dan</a>
-        <a class="btn solid" href="https://hollowordsofthemad.com/" target="_blank" rel="noopener">HolloWords of the Mad — Dan's blog</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="facebook">
-    <h2>Find Miles on Facebook</h2>
-    <div class="actions">
-      <a class="btn solid" href="https://facebook.com/7373.jason" target="_blank" rel="noopener">Jason Kimmons on Facebook</a>
-      <button class="btn" type="button" data-copy>Copy author page link</button>
-    </div>
-  </section>
-
-  <section id="about">
-    <h2>About the Author</h2>
-    <div class="about">
-      <img src="author-photo-correct.jpg" alt="Miles Kimmons — library-background author photo">
-      <div class="txt">
-        <p>Miles Kimmons kills scammers, not with violence but with paperwork, which is worse. He does pro-bono account takebacks and stolen-device recovery for scam victims.</p>
-        <p>He is handsome. This is not a matter of opinion. The mirrors have been audited.</p>
-        <p>He has never been to the Moon. This has not stopped the Moon from billing him.</p>
-        <p><em>Coast to Coast with the Armadillo</em> is his first novel. He wrote it the way the Lunar Administration issues notices: relentlessly, and without requesting permission first.</p>
-        <p>He lives in Tennessee, where he remains, as of this printing, a living biological entity in good standing — which, as readers of Book Two will learn, is load-bearing.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="support">
-    <h2>Support KDI Books</h2>
-    <p class="section-note">No network ads here. This page runs on readers, sponsors, and people who just want the work to keep going.</p>
-    <div class="feed">
-      <article class="post">
-        <div class="post-head"><div class="thumb-block" aria-hidden="true">S</div>
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
           <div>
-            <h3>Site Sponsor — this space is open</h3>
-            <p class="meta">For local businesses and ministries · $25/month</p>
-            <span class="badge">Sponsorship open</span>
+            <div class="eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Tullahoma, Tennessee · KDI Custom Builds & KDI Books
+            </div>
+            <h1>
+              Kill scams with <span class="grad-text">paperwork, not guesswork.</span>
+            </h1>
+            <p class="hero-sub">
+              Defensive phishing triage, lookalike domain takedown filing, and documented books by <strong>Miles Kimmons</strong>. Built to keep evidence local, preserve the record, and put seven abuse-report drafts in your hands.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="https://www.agensi.io/skills/scamintel-defensive-email-phishing-triage" target="_blank" rel="noopener">
+                Get ScamIntel — $19.99
+              </a>
+              <a class="btn btn-secondary" href="#pricing">
+                Takedown Service Tiers
+              </a>
+              <a class="btn btn-secondary" href="#books">
+                Browse KDI Books
+              </a>
+            </div>
+            <div class="trust-strip">
+              <span class="pill emerald">Offline triage</span>
+              <span class="pill cyan">Drafts only</span>
+              <span class="pill cyan">You review &amp; send</span>
+              <span class="pill amber">No guaranteed takedown</span>
+            </div>
+          </div>
+
+          <!-- Layered 3D Telemetry Card -->
+          <div class="glass tilt-card hero-panel" data-tilt>
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="terminal-bar">
+              <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span>scamintel // 7 filing legs</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div>
+                <div style="font-size:0.78rem;color:var(--text-dim);font-family:var(--font-mono);">REPORT COVERAGE</div>
+                <div style="font-size:1.18rem;font-weight:700;">Every applicable leg, drafted offline</div>
+              </div>
+              <span class="pill emerald">SHA-256</span>
+            </div>
+            <div class="hero-panel-list">
+              <div class="leg-row"><span>1. Domain Registrar Abuse</span><code>DRAFT</code></div>
+              <div class="leg-row"><span>2. Host / CDN Provider</span><code>DRAFT</code></div>
+              <div class="leg-row"><span>3. Google Safe Browsing</span><code>PORTAL</code></div>
+              <div class="leg-row"><span>4. APWG Phishing Clearinghouse</span><code>PORTAL</code></div>
+              <div class="leg-row"><span>5. FTC ReportFraud</span><code>PORTAL</code></div>
+              <div class="leg-row"><span>6. FBI IC3 Submission</span><code>PORTAL</code></div>
+              <div class="leg-row"><span>7. 7726 (SMS Lures)</span><code>READY</code></div>
+            </div>
           </div>
         </div>
-        <p>One sponsor at a time, named right here with your logo and link — no ad networks, no tracking, no clutter. Sponsorship is support for a local author, plain and simple, and it keeps this page free of banner ads for everybody else.</p>
-        <div class="actions"><a class="btn solid" href="mailto:mjk72578@gmail.com?subject=KDI%20Books%20site%20sponsorship">Become the site sponsor</a></div>
-      </article>
 
-      <article class="post">
-        <div class="post-head"><div class="thumb-block" aria-hidden="true">B</div>
+        <!-- Prominent Authentic Disclaimer -->
+        <div class="promise-banner reveal">
+          <div class="promise-text">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <div>
+              Offline. Drafts only. You review &amp; send. No guaranteed takedown.
+              <span>— Best-efforts filing only; registrars, hosts, and blocklists decide removal.</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="copyHomeBtn" type="button">Copy author link</button>
+        </div>
+
+        <!-- Quick Link Hub (real ScamIntel pages) -->
+        <div class="hub-grid reveal">
+          <a class="glass tilt-card hub-card" data-tilt href="https://mjk72578.github.io/teardown.html" target="_blank" rel="noopener">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill cyan" style="width:fit-content;">Teardown</span>
+            <strong>66 phishing lures, 7 legs each</strong>
+            <span>What actually kills them — tracked leg by leg.</span>
+          </a>
+          <a class="glass tilt-card hub-card" data-tilt href="https://mjk72578.github.io/kill-board.html" target="_blank" rel="noopener">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill emerald" style="width:fit-content;">Public Kill Board</span>
+            <strong>Live outcomes, reported plainly</strong>
+            <span>See what got filed and what happened next.</span>
+          </a>
+          <a class="glass tilt-card hub-card" data-tilt href="https://youtu.be/7ULGl9yY_xs" target="_blank" rel="noopener">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill amber" style="width:fit-content;">Demo Video</span>
+            <strong>Watch ScamIntel in action</strong>
+            <span>Full walkthrough of the triage workflow on YouTube.</span>
+          </a>
+          <a class="glass tilt-card hub-card" data-tilt href="https://github.com/mjk72578/scam-intel" target="_blank" rel="noopener">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill" style="width:fit-content;">GitHub &amp; Support</span>
+            <strong>mjk72578/scam-intel</strong>
+            <span>Repo plus troubleshooting &amp; setup documentation.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Workflow Stepper -->
+    <section id="workflow">
+      <div class="container">
+        <div class="section-head reveal">
           <div>
-            <h3>Buy the books</h3>
-            <p class="meta">The surest support there is</p>
+            <div class="eyebrow">How ScamIntel Works</div>
+            <h2>Three clear steps. Zero cloud uploads.</h2>
+            <p>From suspicious message to clean, review-ready abuse filings — with you in full control before anything is sent.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="https://mjk72578.github.io/troubleshooting.html" target="_blank" rel="noopener">Support &amp; Troubleshooting →</a>
+        </div>
+
+        <div class="stepper-tabs reveal" role="tablist" aria-label="ScamIntel workflow steps">
+          <button class="step-tab active" type="button" role="tab" aria-selected="true" data-step="0">
+            <span class="step-num">Step 01</span>
+            <span class="step-title">Drop the .eml</span>
+          </button>
+          <button class="step-tab" type="button" role="tab" aria-selected="false" data-step="1">
+            <span class="step-num">Step 02</span>
+            <span class="step-title">Offline forensic triage</span>
+          </button>
+          <button class="step-tab" type="button" role="tab" aria-selected="false" data-step="2">
+            <span class="step-num">Step 03</span>
+            <span class="step-title">Review &amp; send up to 7 drafts</span>
+          </button>
+        </div>
+
+        <div class="glass stepper-panel reveal" id="stepperPanel">
+          <div class="stepper-copy">
+            <span class="pill cyan" id="stepBadge">Local Intake</span>
+            <h3 id="stepHeading">Start with the raw lure — never click the link.</h3>
+            <p id="stepDesc">Export the suspicious email as a raw <code>.eml</code> file with full headers (or grab screenshots plus sender number for SMS lures). Defang live URLs and keep passwords or codes completely out of the intake.</p>
+            <ul class="check-list" id="stepList"></ul>
+            <div class="stepper-controls">
+              <button class="btn btn-secondary btn-sm" id="prevStepBtn" type="button">← Previous</button>
+              <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-dim);" id="stepCounter">01 / 03</span>
+              <button class="btn btn-primary btn-sm" id="nextStepBtn" type="button">Next step →</button>
+            </div>
+          </div>
+          <div class="sim-box" id="stepTerminal" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing & Tiers -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">ScamIntel &amp; Takedown Service</div>
+            <h2>Run it yourself, or hand off the filing.</h2>
+            <p>Transparent one-time pricing. No subscriptions, no lock-in, and no fake removal guarantees.</p>
+          </div>
+          <div class="toggle-wrap" role="group" aria-label="Filter pricing options">
+            <button class="toggle-btn active" type="button" data-price-filter="all">All options</button>
+            <button class="toggle-btn" type="button" data-price-filter="diy">DIY Tool</button>
+            <button class="toggle-btn" type="button" data-price-filter="service">Takedown Service</button>
           </div>
         </div>
-        <p>Every purchase through these links puts money straight into the work — print from Lulu, ebooks from your store of choice. Buying through a link on this page never costs you extra.</p>
-        <div class="actions">
-          <a class="btn solid" href="https://books2read.com/u/6Qyg7x">Pergamum Forgotten — ebook $6.99</a>
-          <a class="btn" href="https://books2read.com/u/QZ2WQd">The Smoke of Edom — ebook $6.99</a>
-          <a class="btn" href="#books">Print editions on Lulu</a>
-        </div>
-      </article>
 
-      <article class="post">
-        <div class="post-head"><div class="thumb-block" aria-hidden="true">+</div>
-          <div>
-            <h3>Chip in</h3>
-            <p class="meta">One-time support, any amount</p>
+        <div class="pricing-grid reveal">
+          <!-- DIY ScamIntel -->
+          <div class="glass tilt-card price-card featured" data-tilt data-price-cat="diy">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill emerald" style="width:fit-content;">Self-Service Tool</span>
+            <h3 style="margin:0;">ScamIntel</h3>
+            <div class="price-amt">$19.99 <small>ONE-TIME · AGENSI</small></div>
+            <p>Defensive email phishing triage. Drafts up to seven abuse reports offline so you review and send every filing yourself.</p>
+            <ul class="check-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Runs offline on your workflow</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Drafts only — you review &amp; send</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Setup &amp; demo on support page</li>
+            </ul>
+            <a class="btn btn-primary" href="https://www.agensi.io/skills/scamintel-defensive-email-phishing-triage" target="_blank" rel="noopener">Get ScamIntel on Agensi</a>
+          </div>
+
+          <!-- Founding Rate -->
+          <div class="glass tilt-card price-card" data-tilt data-price-cat="service">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill amber" style="width:fit-content;">Founding Rate</span>
+            <h3 style="margin:0;">Emergency Takedown</h3>
+            <div class="price-amt">$249 <small>FLAT · FIRST FIVE CLIENTS</small></div>
+            <p>Brand impersonation &amp; lookalike domain filing service. Full evidence pack, all applicable legs, and 7-day recheck.</p>
+            <ul class="check-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Up to 5 domains/URLs per incident</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>2 follow-up rounds + Day 1/3/7 checks</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Client-ready executive summary</li>
+            </ul>
+            <a class="btn btn-amber" href="mailto:mjk72578@gmail.com?subject=Brand%20impersonation%20takedown%20case">Start a Founding Case</a>
+          </div>
+
+          <!-- Standard -->
+          <div class="glass tilt-card price-card" data-tilt data-price-cat="service">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill cyan" style="width:fit-content;">Standard Rate</span>
+            <h3 style="margin:0;">Brand Takedown</h3>
+            <div class="price-amt">$349 <small>FLAT · PER INCIDENT</small></div>
+            <p>Full filing packet and confirmation IDs where issued across registrar, host/CDN, Safe Browsing, APWG, FTC, IC3, and 7726.</p>
+            <ul class="check-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>4–8 business hrs triage &amp; packet</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Headers, timeline &amp; SHA-256 manifest</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Inapplicable legs noted with reason</li>
+            </ul>
+            <a class="btn btn-secondary" href="mailto:mjk72578@gmail.com?subject=Brand%20impersonation%20takedown%20case">Email to Start a Case</a>
+          </div>
+
+          <!-- MSP White-Label -->
+          <div class="glass tilt-card price-card" data-tilt data-price-cat="service">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill" style="width:fit-content;">Partner Tier</span>
+            <h3 style="margin:0;">MSP White-Label</h3>
+            <div class="price-amt">$175 <small>FLAT · MSP PARTNER RATE</small></div>
+            <p>Built for managed service providers handling brand impersonation incidents for their own clients with clean reporting.</p>
+            <ul class="check-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Client-ready executive summary</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>7-day live-or-dead recheck</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Scope confirmed before invoice</li>
+            </ul>
+            <a class="btn btn-secondary" href="https://mjk72578.github.io/service.html" target="_blank" rel="noopener">View Full Service Terms</a>
           </div>
         </div>
-        <p>Read something here that fed you? A one-time gift helps cover print proofs, ISBNs, and keeping the lights on at KDI Books. Write and I&rsquo;ll send the simplest way to give.</p>
-        <div class="actions"><a class="btn solid" href="mailto:mjk72578@gmail.com?subject=Supporting%20KDI%20Books">Support KDI Books</a></div>
-      </article>
+
+        <details class="glass sla-box reveal">
+          <summary>
+            <span>Terms, SLA, Refunds &amp; Privacy (from live service.html)</span>
+            <span style="color:var(--cyan);font-family:var(--font-mono);font-size:0.78rem;">Expand +</span>
+          </summary>
+          <div class="sla-grid">
+            <div>
+              <strong style="color:var(--text);display:block;margin-bottom:6px;">Intake &amp; SLA</strong>
+              Intake business hours Mon–Fri 09:00–17:00 Central. Triage + filing packet delivered within 4–8 business hours of complete intake (signed authorization + usable evidence + cleared payment). Overnight, weekend, and federal-holiday intake queues next business day. One incident covers up to 5 domains/URLs, 2 follow-up rounds, and rechecks on Day 1/3/7.
+            </div>
+            <div>
+              <strong style="color:var(--text);display:block;margin-bottom:6px;">Refunds &amp; Guarantees</strong>
+              Best-efforts filing only — registrars, hosts, and blocklists decide removal; no outcome or timeline is guaranteed. Full refund if ownership verification fails before work begins; no refund once the filing packet is delivered.
+            </div>
+            <div>
+              <strong style="color:var(--text);display:block;margin-bottom:6px;">Evidence &amp; Privacy</strong>
+              Only information required for filing is collected, stored locally with access controls, never sold, and shared only with the abuse desks and portals named in your authorization. Intake-mail copies are purged once filed locally. Raw evidence is deleted 30 days after case closure (case records 180 days for dispute defense); early deletion on written request.
+            </div>
+            <div>
+              <strong style="color:var(--text);display:block;margin-bottom:6px;">What to Include in Intake Email</strong>
+              1) Impersonated brand/domain &amp; who is targeted. 2) The lure itself (exported .eml with full headers, or SMS screenshots + sender number; defang live links, never send passwords or codes). 3) When it started &amp; whether money was lost. 4) Your name, company, and preferred delivery method.
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- KDI Books Shelf -->
+    <section id="books">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">KDI Books · Author Catalog</div>
+            <h2>Books by Miles Kimmons.</h2>
+            <p><em>The Smoke of Edom</em> and <em>Pergamum Forgotten</em> are now live in ebook ($6.99 each, ebook editions live). Print editions live on Lulu.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="armadilloBtn" type="button">🐾 Click the armadillo</button>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="Filter books">
+          <button class="filter-btn active" type="button" data-book-filter="all">All (10)</button>
+          <button class="filter-btn" type="button" data-book-filter="published">Published (3)</button>
+          <button class="filter-btn" type="button" data-book-filter="progress">In Progress (3)</button>
+          <button class="filter-btn" type="button" data-book-filter="planned">Coming / Planned / Parked (4)</button>
+        </div>
+
+        <div class="books-grid reveal" id="booksGrid">
+          <!-- Published -->
+          <article class="glass tilt-card book-card" data-tilt data-book-cat="published">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill emerald" style="width:fit-content;">Published · Paperback &amp; Ebook</span>
+            <h3>The Smoke of Edom — The Commandment the World Forgot</h3>
+            <div class="book-meta">82 pages · ISBN 978-0-557-71726-2 · $14.98 / $6.99</div>
+            <p>Follows the paper trail on the fourth commandment in the church's own documents — the Catholic Mirror (1893), Cardinal Gibbons's <em>Faith of Our Fathers</em>, council decrees, and catechisms.</p>
+            <div class="book-actions">
+              <a class="btn btn-primary btn-sm" href="https://books2read.com/u/QZ2WQd" target="_blank" rel="noopener">Ebook $6.99</a>
+              <a class="btn btn-secondary btn-sm" href="https://www.lulu.com/shop/miles-jason-kimmons/the-smoke-of-edom/paperback/product-m2v77mk.html" target="_blank" rel="noopener">Lulu Paperback</a>
+            </div>
+          </article>
+
+          <article class="glass tilt-card book-card" data-tilt data-book-cat="published">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill emerald" style="width:fit-content;">Published · Doctrines of the Beast #2</span>
+            <h3>Pergamum Forgotten — Saints, Statues, and the Silenced Commandment</h3>
+            <div class="book-meta">107 pages · ISBN 978-0-557-60672-6 · $14.98 / $6.99</div>
+            <p>Edom was REMEMBER the Sabbath. This one is FORGET the idols: the idol prohibition removed, coveting split to fill the gap. Live at Barnes &amp; Noble, Smashwords, Vivlio, Tolino, BorrowBox, and Gardners.</p>
+            <div class="book-actions">
+              <a class="btn btn-primary btn-sm" href="https://books2read.com/u/6Qyg7x" target="_blank" rel="noopener">Ebook $6.99</a>
+              <a class="btn btn-secondary btn-sm" href="https://www.lulu.com/shop/miles-kimmons/pergamum-forgotten/paperback/product-kv2j5k9.html" target="_blank" rel="noopener">Lulu Paperback</a>
+            </div>
+          </article>
+
+          <article class="glass tilt-card book-card" data-tilt data-book-cat="published">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill emerald" style="width:fit-content;">Published · Print</span>
+            <h3>Coast to Coast with the Armadillo</h3>
+            <div class="book-meta">ISBN 978-0-557-71865-8 · Paperback $17.99 / Hardcover $24.99</div>
+            <p>A satirical novel about beating corruption without becoming it — by holding the system to its own record, file by file. Curtis gets a certified letter from the Moon. It wants its money back.</p>
+            <div class="book-actions">
+              <a class="btn btn-primary btn-sm" href="https://www.lulu.com/shop/miles-kimmons/coast-to-coast-with-the-armadillo/paperback/product-je8gg7e.html" target="_blank" rel="noopener">Buy on Lulu</a>
+              <a class="btn btn-secondary btn-sm" href="https://www.youtube.com/watch?v=JQgK-UzNU_U" target="_blank" rel="noopener">Listen Ch. 1–2</a>
+            </div>
+          </article>
+
+          <!-- In Progress -->
+          <article class="glass tilt-card book-card" data-tilt data-book-cat="progress">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill cyan" style="width:fit-content;">In Progress · Not for Sale</span>
+            <h3>The Transparency Initiative</h3>
+            <div class="book-meta">Book Two of the Armadillo</div>
+            <p>The Lunar Administration has questions. Curtis has a wrench. Gerald is dead, and nobody is saying who did it — yet.</p>
+          </article>
+
+          <article class="glass tilt-card book-card" data-tilt data-book-cat="progress">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill cyan" style="width:fit-content;">In Progress · Not for Sale</span>
+            <h3>We Are the Market</h3>
+            <div class="book-meta">A counter-book on superintelligent AI</div>
+            <p>A superintelligence does not eat electricity and good intentions — it eats money, infrastructure, supply chains, and trust, all of it human-held. We are the market.</p>
+          </article>
+
+          <article class="glass tilt-card book-card" data-tilt data-book-cat="progress">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill cyan" style="width:fit-content;">Coming Soon · Novel in Progress</span>
+            <h3>The Logistics Layer</h3>
+            <div class="book-meta">Fiction built on documented ground · Coffee County, TN</div>
+            <p>Modular shelters on a lot in Manchester. A festival farm feeding eighty thousand people every June. Forty acres of lettuce under glass. The pattern only appears when you draw the triangle.</p>
+          </article>
+
+          <!-- Coming / Planned / Parked -->
+          <article class="glass tilt-card book-card" data-tilt data-book-cat="planned">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill amber" style="width:fit-content;">Chapter One Free · Publication Date TBA</span>
+            <h3>Lily</h3>
+            <div class="book-meta">Companion novel to Doctrines of the Beast</div>
+            <p>Ten-year-old Lily picks up a raggedy book left on a church pew and carries it for fifteen years. Chapter One — "Sunday" — is live to read free below.</p>
+            <div class="book-actions">
+              <a class="btn btn-secondary btn-sm" href="https://youtu.be/odduD7w3LMM" target="_blank" rel="noopener">Listen on YouTube</a>
+            </div>
+          </article>
+
+          <article class="glass tilt-card book-card" data-tilt data-book-cat="planned">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill" style="width:fit-content;">Planned · Not for Sale</span>
+            <h3>Come Out of Her</h3>
+            <div class="book-meta">Doctrines of the Beast, Book Three</div>
+            <p>The return book: once you've seen the record, what do you actually do?</p>
+          </article>
+
+          <article class="glass tilt-card book-card" data-tilt data-book-cat="planned">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill" style="width:fit-content;">Parked Standalone</span>
+            <h3>Counterfeit Christ</h3>
+            <div class="book-meta">300–500 pages planned · Concept art only</div>
+            <p>Does this Jesus keep His own words, His own law, and His own authority — or did someone else edit them for Him?</p>
+          </article>
+
+          <article class="glass tilt-card book-card" data-tilt data-book-cat="planned">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <span class="pill" style="width:fit-content;">Parked Standalone · Not Drafted</span>
+            <h3>The Rapture</h3>
+            <div class="book-meta">Not for sale</div>
+            <p>Argued as antibiblical: the Bible teaches endurance, not escape. "Every eye shall see him" — that's the tape.</p>
+          </article>
+        </div>
+
+        <!-- Interactive Reading Quiz -->
+        <div class="glass quiz-card reveal">
+          <div>
+            <div class="eyebrow" style="margin-bottom:6px;">No sign-up, just a nudge</div>
+            <h3 style="margin:0 0 8px;">Which book should you read first?</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">Pick the lane that sounds like you.</p>
+            <div class="quiz-options" style="margin-top:14px;">
+              <button class="quiz-btn active" type="button" data-quiz="satire">I like satire and a good fight with bureaucracy</button>
+              <button class="quiz-btn" type="button" data-quiz="edom">I want the Sabbath / doctrine record, checked</button>
+              <button class="quiz-btn" type="button" data-quiz="pergamum">I read Book One and want Book Two</button>
+            </div>
+          </div>
+          <div class="quiz-result" id="quizResult">
+            <span class="pill emerald" style="margin-bottom:8px;">Start with</span>
+            <h4 style="margin:0 0 6px;font-size:1.1rem;">Coast to Coast with the Armadillo</h4>
+            <p style="margin:0 0 12px;color:var(--text-muted);">Paperback $17.99 · Hardcover $24.99 on Lulu — or listen to Chapters 1 &amp; 2 free on YouTube before you buy.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a class="btn btn-primary btn-sm" href="https://www.lulu.com/shop/miles-kimmons/coast-to-coast-with-the-armadillo/paperback/product-je8gg7e.html" target="_blank" rel="noopener">Buy on Lulu</a>
+              <a class="btn btn-secondary btn-sm" href="https://www.youtube.com/watch?v=JQgK-UzNU_U" target="_blank" rel="noopener">Listen Free</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Excerpt, Audio & Journal -->
+    <section id="excerpt">
+      <div class="container">
+        <div class="bento-2 reveal">
+          <div class="glass pad-card">
+            <span class="pill amber" style="width:fit-content;">Excerpt of the Month · Dec 21, 2026</span>
+            <h3>Lily — Chapter One: "Sunday"</h3>
+            <p>She carried the book for fifteen years. She just never opened it.</p>
+            <div class="excerpt-quote">
+              "The sky was wide and white-blue over Seventh Street, the sun already high enough to hurt your eyes if you looked straight at it. It was the kind of morning that promised heat by noon, the air still cool in the shade and warm everywhere the sun touched..."
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+              <a class="btn btn-primary btn-sm" href="https://youtu.be/odduD7w3LMM" target="_blank" rel="noopener">Listen on YouTube</a>
+              <a class="btn btn-secondary btn-sm" href="https://mjk72578.github.io/#excerpt" target="_blank" rel="noopener">Read Full Chapter on Live Site</a>
+            </div>
+          </div>
+
+          <div class="glass pad-card">
+            <span class="pill cyan" style="width:fit-content;">Journal · Late-night entries</span>
+            <h3>Recent Journal Notes</h3>
+            <div class="journal-list">
+              <a class="journal-item" href="https://mjk72578.github.io/journal.html#2026-12-07-on-the-river-at-bedford-falls" target="_blank" rel="noopener">
+                On the River at Bedford Falls <span>Dec 7, 2026</span>
+              </a>
+              <a class="journal-item" href="https://mjk72578.github.io/journal.html#2026-11-18-on-time" target="_blank" rel="noopener">
+                On Time <span>Nov 18, 2026</span>
+              </a>
+              <a class="journal-item" href="https://mjk72578.github.io/journal.html#2026-10-24-on-men-who-make-the-world-adjust" target="_blank" rel="noopener">
+                On Men Who Make the World Adjust <span>Oct 24, 2026</span>
+              </a>
+              <a class="journal-item" href="https://mjk72578.github.io/journal.html#2026-10-24-on-the-tithe-of-oneself" target="_blank" rel="noopener">
+                On the Tithe of Oneself <span>Oct 24, 2026</span>
+              </a>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="https://mjk72578.github.io/journal.html" target="_blank" rel="noopener" style="margin-top:auto;">Open Full Journal →</a>
+          </div>
+        </div>
+
+        <!-- Report Phish + Audio + Giveaway -->
+        <div class="bento-3 reveal" id="report" style="margin-top:16px;">
+          <div class="glass pad-card" style="border-color:rgba(245,158,11,0.35);">
+            <span class="pill amber" style="width:fit-content;">Defensive Intake</span>
+            <h3>Report a Suspected Phishing Link</h3>
+            <p>Do not click the link yourself. Paste the suspicious address as plain text, say where you got it, and note whether you clicked or entered anything. Miles will never ask for passwords.</p>
+            <a class="btn btn-amber btn-sm" href="mailto:mjk72578@gmail.com?subject=Suspected%20phishing%20link" style="margin-top:auto;">Email Suspected Link</a>
+          </div>
+
+          <div class="glass pad-card">
+            <span class="pill cyan" style="width:fit-content;">Free Audio</span>
+            <h3>Armadillo Chapters 1 &amp; 2</h3>
+            <p>Listen free on YouTube or grab the MP3s: Ch. 1 (<em>The Moon Has a Noise Complaint</em>) &amp; Ch. 2 (<em>Dale and the Unfortunate Consequences of Industrial Electricity</em>).</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;">
+              <a class="btn btn-secondary btn-sm" href="https://www.youtube.com/watch?v=JQgK-UzNU_U" target="_blank" rel="noopener">YouTube</a>
+              <a class="btn btn-secondary btn-sm" href="https://drive.google.com/file/d/1qOptJRbigmPWrIOZ2Iuf7EcA8B9AQ3c8/view?usp=drivesdk" target="_blank" rel="noopener">MP3 Bundle</a>
+            </div>
+          </div>
+
+          <div class="glass pad-card">
+            <span class="pill emerald" style="width:fit-content;">Giveaway Closed · Nov 30, 2026</span>
+            <h3>Winner: Jesse Eslick</h3>
+            <p>Jesse jumped in first and took home the signed <em>Coast to Coast</em> paperback. Thanks to everyone who shared the giveaway — keep an eye out for the next round.</p>
+            <a class="btn btn-secondary btn-sm" href="mailto:mjk72578@gmail.com?subject=Idea%20for%20Miles%20Kimmons" style="margin-top:auto;">Send a Book/Article Idea</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About, Support & Community -->
+    <section id="about">
+      <div class="container">
+        <div class="bento-2 reveal">
+          <div class="glass pad-card">
+            <div class="eyebrow" style="margin-bottom:4px;">About the Author &amp; Builder</div>
+            <h3 style="font-size:1.35rem;">Miles Kimmons</h3>
+            <p>Miles Kimmons kills scammers, not with violence but with paperwork, which is worse. He does pro-bono account takebacks and stolen-device recovery for scam victims.</p>
+            <p>He is handsome. This is not a matter of opinion. The mirrors have been audited. He has never been to the Moon — though this has not stopped the Moon from billing him. He lives and writes in Tullahoma, Tennessee.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
+              <a class="btn btn-primary btn-sm" href="mailto:mjk72578@gmail.com">Email mjk72578@gmail.com</a>
+              <a class="btn btn-secondary btn-sm" href="tel:+19312624456">Call 931-262-4456</a>
+              <a class="btn btn-secondary btn-sm" href="https://mjk72578.github.io/dont-click-that.html" target="_blank" rel="noopener">DON'T CLICK THAT! Ep. 1</a>
+            </div>
+          </div>
+
+          <div class="glass pad-card">
+            <span class="pill cyan" style="width:fit-content;">No Network Ads</span>
+            <h3>Support KDI Books</h3>
+            <p><strong>Site Sponsor — $25/month (Open):</strong> One local business or ministry at a time, named right here with logo and link. No ad networks, no tracking, no clutter.</p>
+            <p><strong>Direct support:</strong> Buy any ebook ($6.99) or paperback on Lulu, or chip in once to help cover print proofs and ISBNs.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;">
+              <a class="btn btn-secondary btn-sm" href="mailto:mjk72578@gmail.com?subject=KDI%20Books%20site%20sponsorship">Become Site Sponsor</a>
+              <a class="btn btn-secondary btn-sm" href="mailto:mjk72578@gmail.com?subject=Supporting%20KDI%20Books">Chip In</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-2 reveal" style="margin-top:16px;">
+          <div class="glass pad-card">
+            <span class="pill emerald" style="width:fit-content;">Cause · Veteran Support</span>
+            <h3>Stop Soldier Suicide</h3>
+            <p>Nonprofit focused on reducing military and veteran suicide with free, confidential, suicide-specific care. <strong>If you or someone you know is in crisis, call or text 988 in the U.S.</strong></p>
+            <div style="display:flex;gap:8px;margin-top:auto;">
+              <a class="btn btn-secondary btn-sm" href="https://stopsoldiersuicide.org/" target="_blank" rel="noopener">About</a>
+              <a class="btn btn-primary btn-sm" href="http://stopsoldiersuicide.org/donate?form=donate" target="_blank" rel="noopener">Donate</a>
+            </div>
+          </div>
+
+          <div class="glass pad-card">
+            <span class="pill" style="width:fit-content;">Mile's Friends</span>
+            <h3>Wolfman Dan</h3>
+            <p>Working musician, DJ, and event producer building the Veterans Music Collective.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;">
+              <a class="btn btn-secondary btn-sm" href="https://www.youtube.com/channel/UCqwobvcR2WcusAQZByk2kjA" target="_blank" rel="noopener">YouTube</a>
+              <a class="btn btn-secondary btn-sm" href="https://tophost.org/2026/wolfman-dan" target="_blank" rel="noopener">Vote</a>
+              <a class="btn btn-secondary btn-sm" href="https://hollowordsofthemad.com/" target="_blank" rel="noopener">HolloWords Blog</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="kdi-logo.jpg" alt="KDI Custom Builds eagle logo" width="72" height="72" style="border-radius:50%;display:block;margin-bottom:10px;">
+            <strong style="color:var(--text);font-size:1rem;display:block;margin-bottom:6px;">Miles Kimmons · KDI Custom Builds &amp; KDI Books</strong>
+          <p style="margin:0 0 10px;">Tullahoma, Tennessee · Defensive phishing triage, lookalike domain takedown filing, and independent publishing.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="mailto:mjk72578@gmail.com">mjk72578@gmail.com</a>
+            <a href="tel:+19312624456">931-262-4456</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <strong style="color:var(--text);margin-bottom:2px;">ScamIntel</strong>
+          <a href="https://www.agensi.io/skills/scamintel-defensive-email-phishing-triage" target="_blank" rel="noopener">Get ScamIntel ($19.99)</a>
+          <a href="https://mjk72578.github.io/service.html" target="_blank" rel="noopener">Takedown Service</a>
+          <a href="https://mjk72578.github.io/teardown.html" target="_blank" rel="noopener">The Teardown (66 lures)</a>
+          <a href="https://mjk72578.github.io/kill-board.html" target="_blank" rel="noopener">Public Kill Board</a>
+          <a href="https://mjk72578.github.io/troubleshooting.html" target="_blank" rel="noopener">Support &amp; Troubleshooting</a>
+          <a href="https://github.com/mjk72578/scam-intel" target="_blank" rel="noopener">GitHub Repo</a>
+        </div>
+        <div class="footer-links">
+          <strong style="color:var(--text);margin-bottom:2px;">Explore &amp; Connect</strong>
+          <a href="https://mjk72578.github.io/links.html" target="_blank" rel="noopener">All Links (links.html)</a>
+          <a href="https://mjk72578.github.io/journal.html" target="_blank" rel="noopener">Journal</a>
+          <a href="https://www.lulu.com/search?contributor=Miles+Kimmons&page=1&pageSize=10" target="_blank" rel="noopener">KDI Books on Lulu</a>
+          <a href="https://www.youtube.com/@jasonk11621" target="_blank" rel="noopener">YouTube Channel</a>
+          <a href="https://www.facebook.com/7373.jason" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.linkedin.com/in/miles-kimmons-794b33326" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Miles Kimmons · KDI Custom Builds · KDI Books · Defensive use only</span>
+        <span>Offline. Drafts only. You review &amp; send. No guaranteed takedown.</span>
+      </div>
     </div>
-  </section>
+  </footer>
 
-  <section id="contact">
-    <h2>Stay in touch</h2>
-    <p class="section-note">Get in touch:</p>
-    <p><a class="btn solid" href="mailto:mjk72578@gmail.com">Contact the Author — mjk72578@gmail.com</a></p>
-    <div class="btnrow">
-      <button class="btn" type="button" data-copy>Copy author page link</button>
-      <a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmjk72578.github.io" target="_blank" rel="noopener">Share on Facebook</a>
+  <!-- Armadillo Easter Egg Modal -->
+  <dialog id="eggDialog">
+    <h3 style="margin:0 0 8px;">Certified Notice from the Lunar Administration</h3>
+    <p style="margin:0 0 14px;color:var(--text-muted);font-size:0.9rem;">
+      Thank you for clicking the armadillo. Your account remains in good standing — unlike Curtis's. No fees have been assessed on this preview.
+    </p>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <a class="btn btn-primary btn-sm" href="https://www.lulu.com/shop/miles-kimmons/coast-to-coast-with-the-armadillo/paperback/product-je8gg7e.html" target="_blank" rel="noopener">See the Book</a>
+      <button class="btn btn-secondary btn-sm" id="closeEggBtn" type="button">Close</button>
     </div>
-  </section>
-</main>
+  </dialog>
 
-<footer>
-  <div class="wrap">
-    <p>© 2026 Miles Kimmons · KDI Books · Tullahoma, Tennessee</p>
-    <p>Visitors: <span id="visitorCount">…</span></p>
-    <p>Books: <a href="https://www.lulu.com/search?contributor=Miles+Kimmons&amp;page=1&amp;pageSize=10">KDI Books on Lulu</a> · Author page: https://mjk72578.github.io</p>
-    <p>Live author page — trimmed edition, November 2026.</p>
-  </div>
-</footer>
+  <button class="btn btn-secondary btn-sm to-top" id="toTopBtn" type="button" aria-label="Back to top">↑ Top</button>
+  <div class="toast" id="toast" role="status" aria-live="polite">Link copied</div>
 
-<div class="toast" id="toast" role="status">Link copied: https://mjk72578.github.io</div>
-<button class="btn" id="toTop" type="button">Back to top ↑</button>
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-<script>
-(function(){
-  var AUTHOR_LINK = 'https://mjk72578.github.io';
-  function showToast(msg){
-    var t = document.getElementById('toast');
-    t.textContent = msg || ('Link copied: ' + AUTHOR_LINK);
-    t.style.display = 'block';
-    clearTimeout(t._timer);
-    t._timer = setTimeout(function(){ t.style.display = 'none'; }, 2600);
-  }
-  function copyLink(){
-    function done(){ showToast('Link copied: ' + AUTHOR_LINK); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(AUTHOR_LINK).then(done, function(){
-        var ta = document.createElement('textarea'); ta.value = AUTHOR_LINK; document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); } catch(e) {}
-        document.body.removeChild(ta); done();
+      // Mobile menu
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', () => {
+          const open = mobileMenu.classList.toggle('open');
+          menuToggle.setAttribute('aria-expanded', String(open));
+        });
+        mobileMenu.querySelectorAll('a').forEach(a => {
+          a.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Toast helper
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      // Copy author page link
+      const copyHomeBtn = document.getElementById('copyHomeBtn');
+      if (copyHomeBtn) {
+        copyHomeBtn.addEventListener('click', () => {
+          const url = 'https://mjk72578.github.io/';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(() => showToast('Copied https://mjk72578.github.io/')).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+          function fallbackCopy() {
+            const ta = document.createElement('textarea');
+            ta.value = url;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            showToast('Copied https://mjk72578.github.io/');
+          }
+        });
+      }
+
+      // Scroll reveal
+      const reveals = document.querySelectorAll('.reveal');
+      if (!reducedMotion && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => io.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add('visible'));
+      }
+
+      // Subtle 3D tilt hover on layered cards
+      if (!reducedMotion) {
+        document.querySelectorAll('[data-tilt]').forEach(card => {
+          const glare = card.querySelector('.tilt-glare');
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            const rx = (0.5 - py) * 7;
+            const ry = (px - 0.5) * 7;
+            card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+            if (glare) {
+              glare.style.background = `radial-gradient(circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(34, 211, 238, 0.15), transparent 60%)`;
+            }
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      // Interactive Workflow Stepper
+      const steps = [
+        {
+          badge: '01 · Local Intake',
+          heading: 'Drop the raw .eml — never click the lure.',
+          desc: 'Start with the exported .eml file containing full headers (or SMS screenshots plus sender number). Defang live URLs so link previewers never trigger them, and never include passwords or codes.',
+          bullets: [
+            'Preserves original sender headers & routing hops',
+            'Defanged indicators stay safe to read & share',
+            'Keeps sensitive account credentials completely out'
+          ],
+          terminal: [
+            '<span class="sim-dim">$ scamintel intake --file suspect_lure.eml</span>',
+            '<span class="sim-emerald">✓</span> Loaded raw message locally (offline)',
+            '<span class="sim-cyan">•</span> Headers extracted: Received, SPF/DKIM/DMARC',
+            '<span class="sim-amber">!</span> Live URLs defanged -> hxxps://example[.]invalid/login',
+            '<span class="sim-dim">No outbound requests made. Ready for triage.</span>'
+          ]
+        },
+        {
+          badge: '02 · Offline Forensic Triage',
+          heading: 'Break down what it is, what it wants, and how it arrived.',
+          desc: 'ScamIntel analyzes the evidence offline — identifying indicators, building a timeline, generating a SHA-256 manifest, and mapping every applicable reporting leg while marking inapplicable ones with the reason.',
+          bullets: [
+            'Triage verdict: lure type, target, delivery path',
+            'Evidence pack with headers, timeline & SHA-256 hash',
+            'Zero cloud upload of victim email files'
+          ],
+          terminal: [
+            '<span class="sim-dim">$ scamintel triage --offline</span>',
+            '<span class="sim-emerald">✓</span> Manifest hashed (SHA-256 recorded)',
+            '<span class="sim-cyan">•</span> Impersonation pattern flagged for review',
+            '<span class="sim-cyan">•</span> Applicable legs mapped: 7 of 7 ready',
+            '<span class="sim-dim">Generating draft filing packet (local only)...</span>'
+          ]
+        },
+        {
+          badge: '03 · Review & Send',
+          heading: 'Drafts only. You review & send up to 7 filings.',
+          desc: 'You get crisp, abuse-desk-ready drafts covering registrar, host/CDN, Google Safe Browsing, APWG, FTC, IC3, and 7726 (for SMS lures). Nothing is sent automatically — and no takedown outcome is guaranteed.',
+          bullets: [
+            'Registrar & host/CDN abuse drafts ready to review',
+            'Blocklist & portal summaries (Safe Browsing, APWG, FTC, IC3, 7726)',
+            'You stay in control; no auto-submission, no false guarantees'
+          ],
+          terminal: [
+            '<span class="sim-dim">$ scamintel drafts --list</span>',
+            '<span class="sim-emerald">[1/7]</span> Registrar Abuse Notice      <span class="sim-amber">REVIEW</span>',
+            '<span class="sim-emerald">[2/7]</span> Host / CDN Abuse Notice     <span class="sim-amber">REVIEW</span>',
+            '<span class="sim-emerald">[3/7]</span> Google Safe Browsing        <span class="sim-amber">REVIEW</span>',
+            '<span class="sim-emerald">[4/7]</span> APWG Clearinghouse          <span class="sim-amber">REVIEW</span>',
+            '<span class="sim-emerald">[5/7]</span> FTC ReportFraud             <span class="sim-amber">REVIEW</span>',
+            '<span class="sim-emerald">[6/7]</span> FBI IC3                     <span class="sim-amber">REVIEW</span>',
+            '<span class="sim-emerald">[7/7]</span> 7726 (SMS Lures)            <span class="sim-dim">IF SMS</span>'
+          ]
+        }
+      ];
+
+      let currentStep = 0;
+      const stepTabs = document.querySelectorAll('.step-tab');
+      const stepBadge = document.getElementById('stepBadge');
+      const stepHeading = document.getElementById('stepHeading');
+      const stepDesc = document.getElementById('stepDesc');
+      const stepList = document.getElementById('stepList');
+      const stepTerminal = document.getElementById('stepTerminal');
+      const stepCounter = document.getElementById('stepCounter');
+      const prevStepBtn = document.getElementById('prevStepBtn');
+      const nextStepBtn = document.getElementById('nextStepBtn');
+
+      function renderStep(idx) {
+        currentStep = idx;
+        const s = steps[idx];
+        stepTabs.forEach((t, i) => {
+          const active = i === idx;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        stepBadge.textContent = s.badge;
+        stepHeading.textContent = s.heading;
+        stepDesc.textContent = s.desc;
+        stepList.innerHTML = s.bullets.map(b =>
+          `<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>${b}</span></li>`
+        ).join('');
+        stepTerminal.innerHTML = s.terminal.map(l => `<span class="sim-line">${l}</span>`).join('');
+        stepCounter.textContent = `0${idx + 1} / 03`;
+        prevStepBtn.disabled = idx === 0;
+        prevStepBtn.style.opacity = idx === 0 ? '0.45' : '1';
+        nextStepBtn.textContent = idx === 2 ? 'Restart ↻' : 'Next step →';
+      }
+
+      stepTabs.forEach(tab => {
+        tab.addEventListener('click', () => renderStep(Number(tab.dataset.step)));
       });
-    } else { done(); }
-  }
-  document.querySelectorAll('[data-copy]').forEach(function(b){ b.addEventListener('click', copyLink); });
-
-  // Collapsible "Show more" details — real toggle, button text updates
-  document.querySelectorAll('[data-toggle]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var post = btn.closest('.post'); if (!post) return;
-      var d = post.querySelector('.details'); if (!d) return;
-      var open = d.classList.toggle('open');
-      btn.textContent = open ? (btn.dataset.less || 'Show less') : (btn.dataset.more || 'Show more');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  });
-
-  // Filter tabs for the update cards
-  var filterBtns = document.querySelectorAll('[data-filter]');
-  var note = document.getElementById('filterNote');
-  filterBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      filterBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
-      btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
-      var f = btn.getAttribute('data-filter'); var shown = 0;
-      document.querySelectorAll('.post').forEach(function(card){
-        var match = (f === 'all') || (card.getAttribute('data-category') === f);
-        card.style.display = match ? '' : 'none'; if (match) shown++;
+      prevStepBtn.addEventListener('click', () => {
+        if (currentStep > 0) renderStep(currentStep - 1);
       });
-      if (note) note.textContent = 'Showing ' + shown + ' update' + (shown === 1 ? '' : 's') + (f === 'all' ? '.' : ' in ' + f + '.');
-      document.getElementById('updates').scrollIntoView({behavior:'smooth'});
-    });
-  });
+      nextStepBtn.addEventListener('click', () => {
+        renderStep((currentStep + 1) % steps.length);
+      });
+      renderStep(0);
 
-  // Detail tabs
-  var tabBtns = document.querySelectorAll('[data-tab]');
-  tabBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      tabBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
-      btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
-      document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
-      var p = document.getElementById('panel-' + btn.getAttribute('data-tab')); if (p) p.classList.add('active');
-    });
-  });
+      // Pricing Toggle
+      const priceBtns = document.querySelectorAll('[data-price-filter]');
+      const priceCards = document.querySelectorAll('[data-price-cat]');
+      priceBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.priceFilter;
+          priceBtns.forEach(b => b.classList.toggle('active', b === btn));
+          priceCards.forEach(card => {
+            const match = filter === 'all' || card.dataset.priceCat === filter;
+            card.classList.toggle('dim-hidden', !match);
+          });
+        });
+      });
 
-  // Chooser — also jumps to the matching detail tab
-  var answers = {
-    coast: 'Start with COAST TO COAST WITH THE ARMADILLO — satire first, serious underneath.',
-    edom: 'Start with THE SMOKE OF EDOM — the doctrine record, document by document.',
-    ti: 'Start with COAST first if you have not read it — then watch THE TRANSPARENCY INITIATIVE as it lands.'
-  };
-  document.querySelectorAll('[data-choice]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var r = document.getElementById('chooserResult');
-      r.textContent = answers[btn.getAttribute('data-choice')] || '';
-      r.classList.add('show');
-      var tab = document.querySelector('[data-tab="' + btn.getAttribute('data-choice') + '"]');
-      if (tab) tab.click();
-    });
-  });
+      // Books Filter
+      const bookBtns = document.querySelectorAll('[data-book-filter]');
+      const bookCards = document.querySelectorAll('[data-book-cat]');
+      bookBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.bookFilter;
+          bookBtns.forEach(b => b.classList.toggle('active', b === btn));
+          bookCards.forEach(card => {
+            const match = filter === 'all' || card.dataset.bookCat === filter;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
 
+      // Reading Quiz
+      const quizData = {
+        satire: {
+          title: 'Coast to Coast with the Armadillo',
+          body: 'Paperback $17.99 · Hardcover $24.99 on Lulu — or listen to Chapters 1 & 2 free on YouTube before you buy.',
+          primaryLabel: 'Buy on Lulu',
+          primaryUrl: 'https://www.lulu.com/shop/miles-kimmons/coast-to-coast-with-the-armadillo/paperback/product-je8gg7e.html',
+          secLabel: 'Listen Free',
+          secUrl: 'https://www.youtube.com/watch?v=JQgK-UzNU_U'
+        },
+        edom: {
+          title: 'The Smoke of Edom',
+          body: '82 pages · ISBN 978-0-557-71726-2 · Ebook $6.99 · Paperback $14.98. Check the primary-source record for yourself.',
+          primaryLabel: 'Ebook $6.99',
+          primaryUrl: 'https://books2read.com/u/QZ2WQd',
+          secLabel: 'Lulu Paperback',
+          secUrl: 'https://www.lulu.com/shop/miles-jason-kimmons/the-smoke-of-edom/paperback/product-m2v77mk.html'
+        },
+        pergamum: {
+          title: 'Pergamum Forgotten',
+          body: 'Doctrines of the Beast, Book Two · 107 pages · ISBN 978-0-557-60672-6 · Ebook $6.99 · Paperback $14.98.',
+          primaryLabel: 'Ebook $6.99',
+          primaryUrl: 'https://books2read.com/u/6Qyg7x',
+          secLabel: 'Lulu Paperback',
+          secUrl: 'https://www.lulu.com/shop/miles-kimmons/pergamum-forgotten/paperback/product-kv2j5k9.html'
+        }
+      };
 
-  // Causes tabs
-  var causeBtns = document.querySelectorAll('[data-cause]');
-  causeBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      causeBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
-      btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
-      document.getElementById('cause-about').classList.remove('active');
-      document.getElementById('cause-donate').classList.remove('active');
-      var p = document.getElementById('cause-' + btn.getAttribute('data-cause')); if (p) p.classList.add('active');
-    });
-  });
-  // Ideas tabs
-  var ideaBtns = document.querySelectorAll('[data-idea]');
-  ideaBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      ideaBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
-      btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
-      document.getElementById('idea-book').classList.remove('active');
-      document.getElementById('idea-article').classList.remove('active');
-      var p = document.getElementById('idea-' + btn.getAttribute('data-idea')); if (p) p.classList.add('active');
-    });
-  });
+      const quizBtns = document.querySelectorAll('.quiz-btn');
+      const quizResult = document.getElementById('quizResult');
+      quizBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          quizBtns.forEach(b => b.classList.toggle('active', b === btn));
+          const q = quizData[btn.dataset.quiz];
+          quizResult.innerHTML = `
+            <span class="pill emerald" style="margin-bottom:8px;">Start with</span>
+            <h4 style="margin:0 0 6px;font-size:1.1rem;">${q.title}</h4>
+            <p style="margin:0 0 12px;color:var(--text-muted);">${q.body}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a class="btn btn-primary btn-sm" href="${q.primaryUrl}" target="_blank" rel="noopener">${q.primaryLabel}</a>
+              <a class="btn btn-secondary btn-sm" href="${q.secUrl}" target="_blank" rel="noopener">${q.secLabel}</a>
+            </div>
+          `;
+        });
+      });
 
-  // Back-to-top, shown only after scrolling
-  var topBtn = document.getElementById('toTop');
-  window.addEventListener('scroll', function(){
-    topBtn.style.display = (window.scrollY > 600) ? 'block' : 'none';
-  }, {passive:true});
-  topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
-})();
-</script>
-<script>
-  fetch('https://mjk72578.goatcounter.com/counter/TOTAL.json')
-    .then(function(r){ return r.json(); })
-    .then(function(d){ document.getElementById('visitorCount').textContent = d.count; })
-    .catch(function(){ document.getElementById('visitorCount').textContent = '—'; });
-</script>
-<script data-goatcounter="https://mjk72578.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<p style="text-align:center;margin:1.5rem 0"><a href="service.html">Emergency brand impersonation takedown</a> · <a href="troubleshooting.html">ScamIntel support</a></p><div style="text-align:center;margin:24px auto;"><img src="kdi-logo.jpg" alt="KDI Custom Builds — 931-262-4456" style="max-width:340px;width:80%;border-radius:16px;"></div>
+      // Armadillo Easter egg modal
+      const eggDialog = document.getElementById('eggDialog');
+      const armadilloBtn = document.getElementById('armadilloBtn');
+      const closeEggBtn = document.getElementById('closeEggBtn');
+      if (armadilloBtn && eggDialog) {
+        armadilloBtn.addEventListener('click', () => {
+          if (typeof eggDialog.showModal === 'function') eggDialog.showModal();
+          else showToast('Certified notice from the Lunar Administration!');
+        });
+      }
+      if (closeEggBtn && eggDialog) {
+        closeEggBtn.addEventListener('click', () => eggDialog.close());
+      }
+
+      // Back to top
+      const toTopBtn = document.getElementById('toTopBtn');
+      window.addEventListener('scroll', () => {
+        toTopBtn.classList.toggle('show', window.scrollY > 420);
+      }, { passive: true });
+      toTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+    })();
+  </script>
 </body>
 </html>
