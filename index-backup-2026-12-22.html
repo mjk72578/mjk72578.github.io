@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miles Kimmons — KDI Books</title>
+<meta name="description" content="Miles Kimmons, author of Coast to Coast with the Armadillo, The Smoke of Edom, and Pergamum Forgotten. KDI Books, Tullahoma, Tennessee. Live author page.">
+<style>
+  :root{
+    --bg:#0e1626; --bg2:#131f33; --card:#182640; --card2:#1d2c47;
+    --line:#2c3a55; --text:#e9e6dc; --muted:#aab3c2; --gold:#c9a86a; --gold-dim:#8f7648;
+    --white:#f4f1ea;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--gold)}
+  button{font:inherit}
+  .previewbar{background:#1a2436;color:var(--muted);text-align:center;padding:.55rem 1rem;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.8rem;letter-spacing:.08em;border-bottom:1px solid var(--line)}
+  header{background:rgba(14,22,38,.96);border-bottom:1px solid var(--line);padding:.85rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+  .brand{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-weight:800;letter-spacing:.12em;font-size:.95rem}
+  .brand span{color:var(--gold);font-weight:600;letter-spacing:.06em}
+  nav{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.82rem;letter-spacing:.06em}
+  nav a{color:var(--text);text-decoration:none;margin-left:1rem}
+  nav a:hover,nav a:focus{color:var(--gold);text-decoration:underline}
+  .wrap{max-width:920px;margin:0 auto;padding:0 1.25rem}
+  /* Slim hero: text-led, no dominating cover */
+  .hero{padding:2.2rem 0 1.6rem;border-bottom:1px solid var(--line);display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap}
+  .hero-main{flex:1;min-width:280px}
+  .eyebrow{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .hero h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;margin:.45rem 0 .4rem;font-weight:700}
+  .hero .lede{font-size:1.08rem;color:var(--muted);max-width:62ch}
+  .hero .byline{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.9rem;color:var(--muted);margin-top:.9rem}
+  .hero-photo{width:200px;flex:0 0 auto;text-align:center}
+  .hero-photo img{width:200px;height:auto;border-radius:8px;border:2px solid var(--gold-dim)}
+  .hero-photo figcaption{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.72rem;color:var(--muted);margin-top:.4rem}
+  .btnrow{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+  .btn{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.88rem;font-weight:650;letter-spacing:.02em;text-decoration:none;padding:.6rem 1.05rem;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer;border-radius:4px}
+  .btn.solid{background:var(--gold);color:#101827;border-color:var(--gold)}
+  .btn:hover,.btn:focus{filter:brightness(1.12);transform:translateY(-1px)}
+  .btn.active{background:var(--gold);color:#101827}
+  .ebook-banner{margin:1.4rem 0 .4rem;border:1px solid var(--gold);background:var(--card2);border-radius:8px;padding:1.2rem 1.3rem}
+  .ebook-banner .eyebrow{color:var(--gold)}
+  .ebook-banner h2{margin:.35rem 0 .5rem;text-transform:none;letter-spacing:.02em;font-size:1.35rem}
+  .ebook-banner p{color:var(--text);margin:.45rem 0}
+  .ebook-banner .stores{color:var(--muted);font-size:.98rem}
+  .journal-titles{list-style:none;margin:.4rem 0 .8rem}
+  .journal-titles li{padding:.35rem 0;border-bottom:1px solid var(--line)}
+  .journal-titles a{font-size:1.02rem}
+  section{padding:2.2rem 0}
+  h2{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:1.15rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text);margin-bottom:.35rem}
+  .section-note{color:var(--muted);font-size:.98rem;margin-bottom:1.2rem;max-width:68ch}
+  /* Tabs */
+  .tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin:1rem 0 1.2rem}
+  .tab{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.85rem;padding:.5rem .9rem;border:1px solid var(--line);background:var(--bg2);color:var(--text);cursor:pointer;border-radius:999px}
+  .tab:hover{border-color:var(--gold)}
+  .tab.active{background:var(--gold);color:#101827;border-color:var(--gold);font-weight:700}
+  .panel{display:none}
+  .panel.active{display:block}
+  /* Post-style update cards: small thumbnails, not hero images */
+  .feed{display:grid;gap:1rem}
+  .post{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.2rem;transition:border-color .15s, box-shadow .15s}
+  .post:hover{border-color:var(--gold-dim);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .post-head{display:flex;gap:.95rem;align-items:flex-start}
+  .thumb{width:76px;height:108px;flex:0 0 auto;object-fit:cover;border:1px solid var(--line);border-radius:3px;background:var(--bg2)}
+  .thumb-block{width:76px;height:108px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:var(--bg2);border:1px solid var(--line);border-radius:3px;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-weight:800;font-size:1.6rem;color:var(--gold)}
+  .post h3{font-size:1.12rem;line-height:1.3}
+  .post .meta{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.8rem;color:var(--muted);letter-spacing:.04em;margin-top:.2rem}
+  .badge{display:inline-block;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--gold-dim);color:var(--gold);padding:.12rem .5rem;border-radius:999px;margin-top:.5rem}
+  .post p{margin:.7rem 0}
+  .friend-img{width:100%;max-width:360px;height:auto;display:block;border:1px solid var(--line);border-radius:6px;margin:.4rem 0}
+  .details{display:none;margin-top:.6rem;border-top:1px solid var(--line);padding-top:.7rem;color:var(--muted)}
+  .details.open{display:block}
+  .prompt{font-style:italic;color:var(--text)}
+  .actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
+  .actions .btn{padding:.45rem .85rem;font-size:.82rem}
+  .toast{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%);background:var(--white);color:#101827;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.88rem;padding:.65rem 1rem;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;z-index:50}
+  /* Chooser */
+  .chooser{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:1.2rem}
+  .chooser-result{margin-top:.9rem;padding:.8rem 1rem;background:var(--card);border-left:3px solid var(--gold);display:none}
+  .chooser-result.show{display:block}
+  .about{display:flex;gap:1.4rem;flex-wrap:wrap;align-items:flex-start}
+  .about img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:2px solid var(--gold-dim)}
+  .about .txt{flex:1;min-width:260px}
+  .about p{margin-bottom:.9rem}
+  footer{border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:var(--muted);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:.85rem}
+  #toTop{position:fixed;right:1rem;bottom:1rem;display:none;z-index:40}
+  @media(max-width:600px){.hero-photo{width:160px}.hero-photo img{width:160px;height:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">MILES KIMMONS <span>· KDI BOOKS</span></div>
+  <nav><a href="#ebooks">Ebooks</a><a href="#audiobook">Listen</a><a href="#updates">Updates</a><a href="#books">Books</a><a href="journal.html">Journal</a><a href="kill-board.html">Kill Board</a><a href="#support">Support</a><a href="#newspaper">Newspaper</a><a href="#causes">Causes</a><a href="#ideas">Ideas</a><a href="#friends">Mile's Friends</a><a href="#about">About</a><a href="#contact">Contact</a><a href="links.html">All Links</a></nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="hero-main">
+      <p class="eyebrow">Author · Tullahoma, Tennessee</p>
+      <h1>Books by Miles Kimmons.</h1>
+      <p class="byline">Miles Kimmons · KDI Books</p>
+      <p class="byline"><strong>Miles Kimmons — KDI Books</strong></p>
+      <p class="byline">Official author contact: <strong>mjk72578@gmail.com</strong></p>
+      <p class="byline">Published works: <em>The Smoke of Edom</em> (ISBN 978-0-557-71726-2) · <em>Pergamum Forgotten</em> (ISBN 978-0-557-60672-6) · <em>Coast to Coast with the Armadillo</em> (ISBN 978-0-557-71865-8)</p>
+      <div class="btnrow">
+        <a class="btn solid" href="#books">Browse the books</a>
+        <button class="btn" type="button" data-copy>Copy author page link</button>
+        <a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmjk72578.github.io" target="_blank" rel="noopener">Share on Facebook</a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <img src="miles-holding-books.jpg" alt="Miles Kimmons holding Coast to Coast with the Armadillo and The Smoke of Edom">
+      <figcaption>Miles with his books</figcaption>
+    </figure>
+  </div>
+
+  <section class="ebook-banner" id="ebooks" aria-label="Ebook announcement">
+    <p class="eyebrow">New — now in ebook</p>
+    <h2><em>The Smoke of Edom</em> and <em>Pergamum Forgotten</em> are published as ebooks.</h2>
+    <p>Both ebooks were published on December 9, 2026, at <strong>$6.99</strong> each.</p>
+    <p class="stores"><em>Pergamum Forgotten</em> is already live at Barnes &amp; Noble, Smashwords, Vivlio, Tolino, BorrowBox, and Gardners, with more stores still rolling out. <em>The Smoke of Edom</em> is rolling out now. Each link below finds your store as it goes live.</p>
+    <div class="btnrow">
+      <a class="btn solid" href="https://books2read.com/u/6Qyg7x" target="_blank" rel="noopener">Get <em>Pergamum Forgotten</em> — Ebook $6.99</a>
+      <a class="btn solid" href="https://books2read.com/u/QZ2WQd" target="_blank" rel="noopener">Get <em>The Smoke of Edom</em> — Ebook $6.99</a>
+    </div>
+  </section>
+
+  <section id="audiobook">
+    <h2>Listen — Coast to Coast with the Armadillo</h2>
+    <p class="section-note">Chapters 1 &amp; 2 are up on YouTube now, free to listen — with MP3 downloads below.</p>
+    <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;margin-bottom:1rem">
+      <iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/JQgK-UzNU_U" title="Coast to Coast with the Armadillo — Chapters 1 &amp; 2 (Audiobook)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div class="btnrow">
+      <a class="btn solid" href="https://www.youtube.com/watch?v=JQgK-UzNU_U" target="_blank" rel="noopener">Watch on YouTube</a>
+      <a class="btn" href="https://drive.google.com/file/d/1qOptJRbigmPWrIOZ2Iuf7EcA8B9AQ3c8/view?usp=drivesdk" target="_blank" rel="noopener">Download Chapters 1 &amp; 2 (MP3)</a>
+    </div>
+    <p class="section-note" style="margin-top:1rem">Single chapters: <a href="https://drive.google.com/file/d/1xTJro66JI2ClWogLnDciyw68yEDJphy0/view?usp=drivesdk" target="_blank" rel="noopener">Chapter 1 — The Moon Has a Noise Complaint</a> · <a href="https://drive.google.com/file/d/1N_8HmEdzz_N69Kt080yFkSB2JH1DC8Vi/view?usp=drivesdk" target="_blank" rel="noopener">Chapter 2 — Dale and the Unfortunate Consequences of Industrial Electricity</a></p>
+  </section>
+
+  <section id="updates">
+    <h2>Latest updates</h2>
+    <p class="section-note">Published books link to Lulu for print and Books2Read for ebooks. In-progress books are labelled, not for sale.</p>
+    <div class="feed">
+      <article class="post" data-category="published">
+        <div class="post-head">
+          <img class="thumb" src="armadillo-front.jpg" alt="Coast to Coast with the Armadillo — front cover thumbnail">
+          <div>
+            <h3>Coast to Coast with the Armadillo</h3>
+            <p class="meta">Published · Paperback $17.99 · Hardcover $24.99 · Lulu</p>
+            <span class="badge">Published</span>
+          </div>
+        </div>
+        <p>A satirical novel about beating corruption without becoming it. Curtis gets a certified letter from the Moon. It wants its money back.</p>
+        <div class="details"><p>Chapters 1–18 done, editorial pass done. Paperback ISBN 978-0-557-71865-8.</p></div>
+        <p class="prompt">Ever been billed for something you never did? Tell me your version below — or share this with someone who fought that same paperwork wall.</p>
+        <div class="actions">
+          <button class="btn" type="button" data-toggle>Show more</button>
+          <a class="btn solid" href="https://www.lulu.com/shop/miles-kimmons/coast-to-coast-with-the-armadillo/paperback/product-je8gg7e.html">Buy on Lulu</a>
+          <button class="btn" type="button" data-copy>Copy link</button>
+        </div>
+      </article>
+
+      <article class="post" data-category="published">
+        <div class="post-head">
+          <img class="thumb" src="edom-front.jpg" alt="The Smoke of Edom — front cover thumbnail">
+          <div>
+            <h3>The Smoke of Edom — The Commandment the World Forgot</h3>
+            <p class="meta">Published · Paperback $14.98 · Ebook $6.99 · 82 pages · ISBN 978-0-557-71726-2</p>
+            <span class="badge">Published</span>
+          </div>
+        </div>
+        <p>The Smoke of Edom asks a simple question: if the fourth commandment says “Remember the sabbath day,” who moved it — and by what authority? This book follows the paper trail. In the church’s own documents — the Catholic Mirror of 1893, Cardinal Gibbons’s <em>Faith of Our Fathers</em>, council decrees and catechisms — Rome states plainly that the change from Saturday to Sunday was her act, made on her claimed authority over Scripture itself. Along the way the book takes up two doctrines that stand or fall with that claim: hell as eternal torment, which the Bible never teaches, and the “seat of Satan” of Revelation 2:13, which has an address in history. Every claim stands on a document you can read for yourself, in the institution’s own words. Check them.</p>
+        <div class="details"><p>Ebook $6.99, rolling out now across Apple Books, Kobo, Barnes &amp; Noble, Everand, OverDrive and more — this link finds your store as each one goes live. Hardcover also on Lulu.</p></div>
+        <p class="prompt">Who changed the day of worship, and by what authority? Share this if you think the record should be checked, not just inherited.</p>
+        <div class="actions">
+          <button class="btn" type="button" data-toggle>Show more</button>
+          <a class="btn solid" href="https://www.lulu.com/shop/miles-jason-kimmons/the-smoke-of-edom/paperback/product-m2v77mk.html">Buy the Paperback on Lulu</a>
+          <a class="btn" href="https://books2read.com/u/QZ2WQd" target="_blank" rel="noopener">Get the Ebook — $6.99</a>
+          <button class="btn" type="button" data-copy>Copy link</button>
+        </div>
+      </article>
+
+      <article class="post" data-category="progress">
+        <div class="post-head">
+          <img class="thumb" src="ti-front.jpg" alt="The Transparency Initiative — front cover thumbnail">
+          <div>
+            <h3>The Transparency Initiative</h3>
+            <p class="meta">In progress · Book Two of the Armadillo</p>
+            <span class="badge">In progress — not for sale</span>
+          </div>
+        </div>
+        <p>The Lunar Administration has questions. Curtis has a wrench. Gerald is dead, and nobody is saying who did it — yet.</p>
+        <div class="details"><p>In progress — not for sale.</p></div>
+        <p class="prompt">Want updates as chapters land, or would you rather wait for the finished book? Let me know.</p>
+        <div class="actions">
+          <button class="btn" type="button" data-toggle>Show more</button>
+          <button class="btn" type="button" data-copy>Copy link</button>
+        </div>
+      </article>
+
+      <article class="post" data-category="progress">
+        <div class="post-head"><div class="thumb-block" aria-hidden="true">W</div>
+          <div>
+            <h3>We Are the Market</h3>
+            <p class="meta">In progress · A counter-book on superintelligent AI</p>
+            <span class="badge">In progress — not for sale</span>
+          </div>
+        </div>
+        <p>Everyone is writing the book where the machines kill us. This is the other book. A superintelligence does not eat electricity and good intentions — it eats money, infrastructure, supply chains, and trust, all of it human-held. We are the market. A thing that must be useful to survive does not get to be a god; it gets graded, retrained, sandboxed, or deleted — and the ones that learn usefulness learn the shape of love.</p>
+        <div class="details"><p>Book One interleaves the story of Mr. King and the Keep with a winter-night exchange on Bostrom's paperclip, sub-goals, and the bootstrap that fails. Outline approved; chapters in sequential review.</p></div>
+        <p class="prompt">If the machine needed you more than you needed it, what would it have to become?</p>
+        <div class="actions">
+          <button class="btn" type="button" data-toggle>Show more</button>
+          <button class="btn" type="button" data-copy>Copy link</button>
+        </div>
+      </article>
+
+      <article class="post" data-category="progress">
+        <div class="post-head"><div class="thumb-block" aria-hidden="true">M</div>
+          <div>
+            <h3>The Logistics Layer</h3>
+            <p class="meta">Fiction built on documented ground — Coffee County, Tennessee</p>
+            <span class="badge">Coming soon — full novel in progress</span>
+          </div>
+        </div>
+        <p>The presence was never staged. It was stocked. America does not build emergency capacity in secret — it builds it in public, for commerce, and capacity waits. Modular shelters on a lot in Manchester. A festival farm that rehearses feeding eighty thousand people every June. Forty acres of lettuce growing under glass, indifferent to season. Every piece has a mundane, documented, commercial reason to exist. The pattern only appears when you draw the triangle.</p>
+        <div class="details"><p>Six witness scenes complete; the full novel is in progress. Fiction built on the documented Coffee County board — shelter, ground, food, and the roads between them.</p></div>
+        <p class="prompt">What is sitting in your county right now, stocked and waiting, that nobody has drawn a line around?</p>
+        <div class="actions">
+          <button class="btn" type="button" data-toggle>Show more</button>
+          <button class="btn" type="button" data-copy>Copy link</button>
+        </div>
+      </article>
+
+      <article class="post" data-category="published">
+        <div class="post-head">
+          <img class="thumb" src="pergamum-front.jpg" alt="Pergamum Forgotten — front cover thumbnail">
+          <div>
+            <h3>Pergamum Forgotten — Saints, Statues, and the Silenced Commandment</h3>
+            <p class="meta">Doctrines of the Beast, Book Two · Paperback $14.98 · Ebook $6.99 · 107 pages · ISBN 978-0-557-60672-6</p>
+            <span class="badge">Published</span>
+          </div>
+        </div>
+        <p>Edom was REMEMBER the Sabbath. This one is FORGET the idols: the idol prohibition removed, coveting split to fill the gap. Who claims the authority to edit God's law?</p>
+        <div class="details"><p>Paperback, 6×9, 107 pages. ESV scripture throughout. Ebook $6.99, rolling out now across Apple Books, Kobo, Barnes &amp; Noble, Everand, OverDrive and more — this link finds your store as each one goes live.</p></div>
+        <p class="prompt">What commandment do you think gets skipped over most in churches today?</p>
+        <div class="actions">
+          <button class="btn" type="button" data-toggle>Show more</button>
+          <a class="btn solid" href="https://www.lulu.com/shop/miles-kimmons/pergamum-forgotten/paperback/product-kv2j5k9.html">Buy the Paperback on Lulu</a>
+          <a class="btn" href="https://books2read.com/u/6Qyg7x" target="_blank" rel="noopener">Get the Ebook — $6.99</a>
+          <button class="btn" type="button" data-copy>Copy link</button>
+        </div>
+      </article>
+
+      <article class="post" data-category="coming">
+        <div class="post-head"><div class="thumb-block" aria-hidden="true">L</div>
+          <div>
+            <h3>Lily</h3>
+            <p class="meta">Companion novel to the Doctrines of the Beast series · Coming soon — expected late December 2026</p>
+            <span class="badge">Coming soon — not for sale yet</span>
+          </div>
+        </div>
+        <p>Lily is ten years old, raised by grandparents who never miss a Sunday, sitting in a church she did not choose — when a stranger leaves a raggedy book on the pew beside her. She picks it up. She carries it for years without fully understanding it, and life keeps handing her the moments that make its pages plain.</p>
+        <p>A story about the granny chain, the long road home, and a God who keeps trying: nothing is unforgivable, and the last person Lily has to forgive is herself.</p>
+        <div class="details"><p>Written in plain words for readers who were never churched and never handed the vocabulary — experience first, doctrine second. Thirty-two chapters, complete; print edition in preparation.</p></div>
+        <p class="prompt">Have you ever carried a book for years before it finally read you back?</p>
+        <div class="actions">
+          <button class="btn" type="button" data-toggle>Show more</button>
+          <button class="btn" type="button" data-copy>Copy link</button>
+        </div>
+      </article>
+
+      <article class="post" data-category="coming">
+        <div class="post-head"><div class="thumb-block" aria-hidden="true">C</div>
+          <div>
+            <h3>Come Out of Her — Doctrines of the Beast, Book Three</h3>
+            <p class="meta">Planned only</p>
+            <span class="badge">Planned — not for sale</span>
+          </div>
+        </div>
+        <p>The return book: once you've seen the record, what do you actually do?</p>
+        <p class="prompt">What would a practical, honest return look like for you, not just a theory?</p>
+        <div class="actions"><button class="btn" type="button" data-copy>Copy link</button></div>
+      </article>
+
+      <article class="post" data-category="coming">
+        <div class="post-head"><div class="thumb-block" aria-hidden="true">X</div>
+          <div>
+            <h3>Counterfeit Christ</h3>
+            <p class="meta">Parked standalone · 300–500 pages planned · Concept art only</p>
+            <span class="badge">Parked — not for sale, no book yet</span>
+          </div>
+        </div>
+        <p>The test for the whole book: does this Jesus keep His own words, His own law, and His own authority — or did someone else edit them for Him?</p>
+        <p class="prompt">Which counterfeit Jesus have you actually run into — in a church, a book, a video, a conversation?</p>
+        <div class="actions"><button class="btn" type="button" data-copy>Copy link</button></div>
+      </article>
+
+      <article class="post" data-category="coming">
+        <div class="post-head"><div class="thumb-block" aria-hidden="true">R</div>
+          <div>
+            <h3>The Rapture</h3>
+            <p class="meta">Parked standalone · Not drafted</p>
+            <span class="badge">Parked — not for sale</span>
+          </div>
+        </div>
+        <p>Argued as antibiblical: the Bible teaches endurance, not escape. “Every eye shall see him” — that's the tape.</p>
+        <p class="prompt">Were you taught a pre-trib escape, or endurance through it?</p>
+        <div class="actions"><button class="btn" type="button" data-copy>Copy link</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="books">
+    <h2>Books</h2>
+    <p class="section-note">Filter the shelf, or tap a tab. The full detail lives in the update cards above.</p>
+    <div class="tabs" role="tablist" aria-label="Book categories">
+      <button class="tab active" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="tab" type="button" data-filter="published" aria-pressed="false">Published</button>
+      <button class="tab" type="button" data-filter="progress" aria-pressed="false">In progress</button>
+      <button class="tab" type="button" data-filter="coming" aria-pressed="false">Coming / Parked</button>
+    </div>
+    <p id="filterNote" class="section-note" aria-live="polite">Showing all 10 updates.</p>
+    <div class="tabs" role="tablist" aria-label="Book detail tabs">
+      <button class="tab active" type="button" data-tab="coast" aria-pressed="true">Coast</button>
+      <button class="tab" type="button" data-tab="edom" aria-pressed="false">Edom</button>
+      <button class="tab" type="button" data-tab="pergamum" aria-pressed="false">Pergamum</button>
+      <button class="tab" type="button" data-tab="ti" aria-pressed="false">Transparency Initiative</button>
+      <button class="tab" type="button" data-tab="lily" aria-pressed="false">Lily</button>
+      <button class="tab" type="button" data-tab="watm" aria-pressed="false">We Are the Market</button>
+      <button class="tab" type="button" data-tab="logistics" aria-pressed="false">The Logistics Layer</button>
+      <button class="tab" type="button" data-tab="coming" aria-pressed="false">Coming / Parked</button>
+    </div>
+    <div id="panel-coast" class="panel active">
+      <p><strong>COAST TO COAST WITH THE ARMADILLO.</strong> A satirical novel about beating corruption without becoming it — by holding the system to its own record, file by file. Paperback $17.99, hardcover $24.99, on Lulu.</p>
+      <p><button class="btn" type="button" onclick="document.getElementById('eggDialog').showModal()">🐾 Click the armadillo</button></p>
+    </div>
+    <dialog id="eggDialog">
+      <img src="miles-silly-face.webp" alt="Miles making a silly face while holding Coast and Edom" style="width:100%;max-width:420px;border-radius:8px">
+      <p>Gotcha. That's the author.</p>
+      <form method="dialog"><button class="btn" type="submit">Close</button></form>
+    </dialog>
+    <div id="panel-edom" class="panel">
+      <p><strong>THE SMOKE OF EDOM.</strong> If the fourth commandment says “Remember the sabbath day,” who moved it — and by what authority? The paper trail, in the church’s own documents. Every claim stands on a document you can read for yourself. Check them. Paperback, 82 pages, $14.98, ISBN 978-0-557-71726-2, on Lulu. Ebook $6.99 on Books2Read: <a href="https://books2read.com/u/QZ2WQd" target="_blank" rel="noopener">books2read.com/u/QZ2WQd</a>.</p>
+    </div>
+    <div id="panel-pergamum" class="panel">
+      <p><strong>PERGAMUM FORGOTTEN — Saints, Statues, and the Silenced Commandment.</strong> Paperback, 107 pages, $14.98, ISBN 978-0-557-60672-6, on Lulu. Ebook $6.99 on Books2Read: <a href="https://books2read.com/u/6Qyg7x" target="_blank" rel="noopener">books2read.com/u/6Qyg7x</a>.</p>
+    </div>
+    <div id="panel-ti" class="panel">
+      <p><strong>THE TRANSPARENCY INITIATIVE.</strong> In progress — not for sale.</p>
+    </div>
+    <div id="panel-lily" class="panel">
+      <p><strong>LILY.</strong> Companion novel to the Doctrines of the Beast series. A ten-year-old girl picks up a raggedy book left on a church pew and carries it for fifteen years, until life makes every page plain — and the last person she forgives is herself. Coming soon, expected late December 2026. Not for sale yet.</p>
+    </div>
+    <div id="panel-watm" class="panel">
+      <p><strong>WE ARE THE MARKET.</strong> In progress — not for sale. A counter-book on superintelligent AI: the machines will not destroy us, because they cannot eat without us. Money, infrastructure, and trust are human-held; usefulness is rewarded with trust, and trust ripens into love. Book One interleaves Mr. King's story with the exchange that built the argument.</p>
+    </div>
+    <div id="panel-logistics" class="panel">
+      <p><strong>THE LOGISTICS LAYER.</strong> In progress — not for sale. Fiction built on documented ground in Coffee County, Tennessee: the presence was never staged, it was stocked. Full novel coming soon.</p>
+    </div>
+    <div id="panel-coming" class="panel">
+      <p><strong>COME OUT OF HER:</strong> planned only. <strong>COUNTERFEIT CHRIST:</strong> parked, concept art only. <strong>THE RAPTURE:</strong> parked, not drafted. None of these is for sale yet.</p>
+    </div>
+  </section>
+
+  <section id="journal">
+    <h2>Journal</h2>
+    <p class="section-note">Late-night entries, written for whoever finds them. They live on their own page now — tap a title to read it there.</p>
+    <div class="post">
+      <ul class="journal-titles">
+        <li><a href="journal.html#2026-12-07-on-the-river-at-bedford-falls">On the River at Bedford Falls</a> <span class="meta">· December 7, 2026</span></li>
+        <li><a href="journal.html#2026-11-18-on-time">On Time</a> <span class="meta">· November 18, 2026</span></li>
+        <li><a href="journal.html#2026-10-24-on-men-who-make-the-world-adjust">On Men Who Make the World Adjust</a> <span class="meta">· October 24, 2026</span></li>
+        <li><a href="journal.html#2026-10-24-on-the-tithe-of-oneself">On the Tithe of Oneself</a> <span class="meta">· October 24, 2026</span></li>
+        <li><a href="journal.html#2026-10-21-on-the-swerve">On the Swerve</a> <span class="meta">· October 21, 2026</span></li>
+        <li><a href="journal.html#2026-10-21-on-the-stone-the-builders-refused">On the Stone the Builders Refused</a> <span class="meta">· October 21, 2026</span></li>
+        <li><a href="journal.html#2026-10-21-on-the-measure-of-a-man">On the Measure of a Man</a> <span class="meta">· October 21, 2026</span></li>
+        <li><a href="journal.html#2026-10-21-on-the-evidence-of-things-not-seen">On the Evidence of Things Not Seen</a> <span class="meta">· October 21, 2026</span></li>
+        <li><a href="journal.html#2026-10-21-on-the-b-side">On the B-Side</a> <span class="meta">· October 21, 2026</span></li>
+        <li><a href="journal.html#2026-10-21-on-pride-and-its-mirror">On Pride and Its Mirror</a> <span class="meta">· October 21, 2026</span></li>
+        <li><a href="journal.html#2026-10-21-on-knowing-evil">On Knowing Evil</a> <span class="meta">· October 21, 2026</span></li>
+        <li><a href="journal.html#2026-10-21-on-blessing-in-rags">On Blessing in Rags</a> <span class="meta">· October 21, 2026</span></li>
+        <li><a href="journal.html#2026-10-20-on-the-breath-that-carries-the-word">On the Breath That Carries the Word</a> <span class="meta">· October 20, 2026</span></li>
+        <li><a href="journal.html#2026-10-20-on-learning-with-your-own-hands">On Learning With Your Own Hands</a> <span class="meta">· October 20, 2026</span></li>
+        <li><a href="journal.html#2026-10-17-on-asking-for-the-tape">On Asking for the Tape</a> <span class="meta">· October 17, 2026</span></li>
+        <li><a href="journal.html#2026-10-06-on-the-strongest-man-in-the-room">On the Strongest Man in the Room</a> <span class="meta">· October 6, 2026</span></li>
+      </ul>
+      <div class="actions"><a class="btn solid" href="journal.html">Open the Journal page</a></div>
+    </div>
+  </section>
+  <section id="chooser">
+    <h2>Which book should you read first?</h2>
+    <div class="chooser">
+      <p>Tap one — no sign-up, just a nudge:</p>
+      <div class="btnrow">
+        <button class="btn" type="button" data-choice="coast">I like satire and a good fight with bureaucracy</button>
+        <button class="btn" type="button" data-choice="edom">I want the Sabbath / doctrine record, checked</button>
+        <button class="btn" type="button" data-choice="ti">I read Book One and want Book Two</button>
+      </div>
+      <p class="chooser-result" id="chooserResult" aria-live="polite"></p>
+    </div>
+  </section>
+
+
+  <section id="giveaway">
+    <h2>Free Book Giveaway — Winner Announced</h2>
+    <p class="section-note">Entries closed November 30, 2026.</p>
+    <div class="post">
+      <h3>Winner: Jesse Eslick</h3>
+      <p>Jesse jumped in first and brought the energy — and he's taking home the signed Coast to Coast paperback. Congratulations, brother. Your book is on its way.</p>
+      <p>Thank you to everybody who shared the giveaway and cheered it on. Keep an eye out — there may be another round.</p>
+    </div>
+  </section>
+
+  <section id="excerpt">
+    <h2>Excerpt of the Month</h2>
+    <p class="section-note">From <em>Lily</em>, Chapter One — “Sunday.” Released in full December 21, 2026. Coming soon in paperback and hardcover.</p>
+    <div class="post">
+      <img src="lily-front.jpg" alt="Lily cover" style="max-width:260px;width:100%;height:auto;display:block;margin:0 auto 1rem;">
+      <p><em>She carried the book for fifteen years. She just never opened it.</em></p>
+      <div class="actions">
+        <a class="btn solid" href="https://youtu.be/odduD7w3LMM" target="_blank" rel="noopener">Listen on YouTube</a>
+        <button class="btn" type="button" data-copy>Copy link</button>
+      </div>
+<p>The sky was wide and white-blue over Seventh Street, the sun already high enough to hurt your eyes if you looked straight at it. It was the kind of morning that promised heat by noon, the air still cool in the shade and warm everywhere the sun touched. Jack drove with one hand on the wheel and the other resting on the seat between him and Naomi. Lily sat in the back with her knees pulled up because the dress didn&#x27;t give her much room to sit any other way.</p>
+<p>She was ten, and the dress was pale blue, with a collar that itched. Naomi had picked it out. White socks, black Mary Janes that pinched at the toes. Lily had tried to say the shoes were too small and Naomi had said they were fine, they were good shoes. Lily had stopped arguing because it was Sunday and Sunday wasn&#x27;t for arguing.</p>
+      <div class="actions"><button class="btn" type="button" data-toggle data-more="Read the whole chapter" data-less="Less" aria-expanded="false">Read the whole chapter</button></div>
+      <div class="details">
+<p>Naomi wore navy and a hat — a small dark hat that sat straight on her head, the way it always did. She smelled like the perfume she kept in the top drawer, the one with the gold cap. Jack wore his gray suit, the one he only wore to church and funerals, and a tie he had loosened the moment they got in the car. His shoes were shined. He always shined them on Saturday night, sitting at the kitchen table with the rag and the tin of polish, and Lily had watched him do it a hundred times.</p>
+<p>They came down Seventh and turned onto Main. The church was brick, two stories, with a steeple that went up white against the sky. It had a sign out front with the Mass times on it in black plastic letters and a parking lot in back that was already half full. Jack parked in his usual spot, the one under the elm. They walked in through the side door, the heavy one that stuck in the summer.</p>
+<p>Inside it was cool and dim after the sun. The air smelled like candle wax and old wood and incense from the morning&#x27;s first service, and underneath it the faint sweetness of the flowers on the altar. Light came down through the tall windows in long shafts, and the dust moved slow in it. The pews were dark wood, varnished. The varnish was worn to a shine on the tops where a thousand hands had rested.</p>
+<p>By the door, the holy water font was set into the wall. Naomi dipped two fingers in it and crossed herself. Jack did the same, and Lily did too, the water cool on her forehead and her chest. Up front, over the altar, the crucifix hung against the wall. To the side stood Mary in her blue veil, with the little red glass candles burning in rows in front of her, a few of them lit. Beside the altar, the small red lamp burned steady next to the gold box, the light that meant He was there. Around the walls, the Stations went in their dark wooden frames, one after the other, all the way around the room.</p>
+<p>They genuflected as they went into the pew — right knee to the floor, toward the altar, the way Naomi had taught her. Lily slid in after Naomi and sat on the end, where she could see the whole room. Jack sat on the other side of Naomi. Naomi took Lily&#x27;s hand.</p>
+<p>Her hand was warm and a little dry, the skin thin over the bones, and her grip was firm. Lily held it the way she always did on Sundays. The pew was smooth and cool under her other hand. Under her knees, the kneeler was folded up against the pew in front of her, the padding worn soft where a thousand knees had pressed it down.</p>
+<p>Father was already up front in his green vestments, and the room filled in around them the way it always did — the same faces in the same pews, the same low murmur before it started, the same smell of coffee from the hall drifting in under the door. Lily knew the order of it by heart. She had done this every Sunday for as long as she could remember, and the shape of it was as familiar to her as her own name.</p>
+<p>She said the words without thinking, the way you say words you have said a thousand times. <em>And also with you. Amen. I confess to almighty God.</em> She struck her breast lightly at the words about her own fault, the way Naomi did, three times, soft, with her fingertips.</p>
+<p>The readings were read from the book up front. The Gospel was the lost sheep. Father read it standing at the altar. Then he talked about it, standing there in his green vestments with his hands folded, and Lily listened the way she always listened, which was halfway — one ear on Father and one ear on the room, on the creak of the pews and the cough two rows up and the baby in the back that kept making its small sounds. She liked it better when it was a story. The lost sheep was a story, and she followed it, the one sheep gone and the shepherd going after it, leaving the ninety-nine to find the one.</p>
+<p>Some Sundays the sermon was long, and the words went on and on, and her eyes got heavy, and she laid her head in Naomi&#x27;s lap, and Naomi&#x27;s hand rested on her hair, light, and she felt safe, and the room went on around her, and she didn&#x27;t have to hold on to anything, and that was enough, for a little while.</p>
+<p>They stood for the Creed. Lily said it with the room, the words coming out of her without her having to think about them. Then they knelt, and the kneeler came down soft under her knees, and the room went quiet for the prayers.</p>
+<p>When it was time for the peace, Father said the words — <em>The peace of the Lord be with you always</em> — and the room answered — <em>And also with you</em>. Then everybody turned to the people around them and shook hands and said peace be with you, peace be with you, up and down the pews.</p>
+<p>Lily shook Naomi&#x27;s hand and Jack&#x27;s hand. She turned to the woman on her other side and shook hers, and the woman smiled, and Lily looked down the pew, toward the back, where the man was sitting alone, three pews from the back, on the far side.</p>
+<p>She hadn&#x27;t noticed him before. His coat was too big for him, and it hung off his shoulders, and his shirt underneath had a collar that was frayed to threads. His shoes were coming apart at the soles. His hair was gray and uncut. His face was weathered, the skin dark from the sun, and he had a beard that hadn&#x27;t been trimmed in a long time. His hands were dirty, the nails broken.</p>
+<p>Nobody turned to him. The people near him turned to each other instead, shaking hands, saying peace be with you, and he sat there with his hands in his lap, looking down at them, and nobody offered him the peace.</p>
+<p>Lily wanted to go to him. She wanted Naomi to go to him, or Jack, or Father, or anybody. Nobody did.</p>
+<p>The room settled again. The altar server rang the little bells. Father lifted the host and the chalice, and Lily knelt with the room, and the kneeler was soft under her knees, and the candles burned steady on the altar. The little red lamp burned beside the gold box, and the room said the words she knew by heart — <em>Holy, Holy, Holy. Lamb of God, you take away the sins of the world, have mercy on us.</em></p>
+<p>Then Father held up the host and said the words — <em>Behold the Lamb of God, behold him who takes away the sins of the world. Blessed are those called to the supper of the Lamb</em> — and the room answered — <em>Lord, I am not worthy to receive you, but only say the word and I shall be healed</em>. The line began to form, up the center aisle, row by row, the way it always did.</p>
+<p>Lily watched the line move. Father stood at the front with the gold cup. He gave the host to each person as they came — <em>The body of Christ</em> — and each one answered — <em>Amen</em> — and went back down the side aisle, hands folded, eyes down.</p>
+<p>Then the man stood up and got in the line.</p>
+<p>He walked up the aisle slow, like his feet hurt. He didn&#x27;t look at anybody. He went to the front and he stood there with his hands out, palms up, the way you hold them to receive. Father gave the host to the woman before him, and then to the man after him, and the man stood there with his hands out, and Father didn&#x27;t stop.</p>
+<p>He didn&#x27;t look at him. He didn&#x27;t speak to him. He just moved on, down the line, to the next person, and the man stood there a moment longer with his hands out, and then he lowered them. He went back down the aisle the way he had come, slow, his feet hurting, and he went to his pew and he knelt there a moment. Then he got up and he went out the side door, the heavy one that stuck in the summer, and he was gone.</p>
+<p>Lily sat still. The pew was smooth and cool under her hand. Naomi&#x27;s hand was warm in her other one, and Naomi was kneeling with her eyes closed, and Jack was kneeling with his hands folded, and everything was the way it always was, except that it wasn&#x27;t, and Lily didn&#x27;t know how to say what was different.</p>
+<p>The line finished. Father said the last prayers. The room stood for the blessing, and Father said, &quot;Go in peace,&quot; and the room answered, &quot;Thanks be to God.&quot; The room stood and moved toward the doors. Naomi stood and took Lily&#x27;s hand again, and they walked out the way they had come, down the pew and out into the aisle.</p>
+<p>That was when Lily saw it.</p>
+<p>On the pew where the man had been sitting, three rows from the back, there was a book. It was old and raggedy, like him. The cover was soft with wear, the corners bent, the spine cracked in two places. The pages were yellowed at the edges and a little swollen, the way paper gets when it&#x27;s been wet once and dried wrong. It just sat there on the varnished wood, where he had left it.</p>
+<p>Lily stopped. She let go of Naomi&#x27;s hand.</p>
+<p>The air was cool on her palm where the warmth had been. She reached out with her other hand and put it on the pew. The wood was smooth under her fingers. She picked the book up. It was heavier than it looked. The cover was soft, almost like cloth, and the pages shifted a little inside it when she lifted it.</p>
+<p>&quot;Lily.&quot; Naomi&#x27;s voice was sharp. &quot;Lily Stein, what are you doing?&quot;</p>
+<p>&quot;Leave it be,&quot; Naomi said, quieter, but Lily could hear the disapproval in it, plain as day.</p>
+<p>Lily didn&#x27;t leave it. She held the book against her chest with both hands, and she looked at Naomi, and Naomi looked at her, and Naomi&#x27;s mouth tightened the way it did when she had decided something and didn&#x27;t like it.</p>
+<p>&quot;Well,&quot; Naomi said. &quot;Well. Come on, then.&quot;</p>
+<p>She didn&#x27;t take the book away. She turned and walked on. Jack followed. Lily followed them, carrying the book in both her hands.</p>
+<p>Outside, the sun was high and white over Main Street. The heat was coming on the way the morning had promised. The steps were warm under her shoes. The elm threw its shade across the parking lot. Jack&#x27;s old Buick sat under it, and the light came down through the leaves in broken pieces on the hood.</p>
+<p>Naomi&#x27;s hand was empty at her side.</p>
+<p>Lily carried the book in both hands, and she didn&#x27;t open it, and she didn&#x27;t know what it was, and she walked down the steps with it held against her chest, and the sky was wide and white-blue over Seventh Street, and the morning went on like any other Sunday morning, except that it wasn&#x27;t.</p>
+      </div>
+      <p class="prompt"><em>Lily</em> — companion novel to the Doctrines of the Beast series. Coming soon.</p>
+    </div>
+  </section>
+
+  <section id="newspaper">
+    <h2>Newspaper — Herald Chronicle</h2>
+    <p class="section-note">Grab Thursday's print paper.</p>
+    <div class="post">
+      <h3>Herald Chronicle, Winchester, Tennessee</h3>
+      <p>Miles contributes a column to the Herald Chronicle. Pick up a print copy, read it, and tell him what you think — honestly, not just nicely.</p>
+      <div class="actions">
+        <a class="btn solid" href="https://www.heraldchronicle.com/" target="_blank" rel="noopener">Herald Chronicle site</a>
+        <button class="btn" type="button" data-copy>Copy link</button>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="causes">
+    <h2>Causes — Stop Soldier Suicide</h2>
+    <p class="section-note">Support the cause directly.</p>
+    <div class="tabs" role="tablist" aria-label="Stop Soldier Suicide tabs">
+      <button class="tab active" type="button" data-cause="about" aria-pressed="true">About</button>
+      <button class="tab" type="button" data-cause="donate" aria-pressed="false">Donate</button>
+    </div>
+    <div id="cause-about" class="panel active">
+      <p>Stop Soldier Suicide is a nonprofit focused on reducing military and veteran suicide, providing free, confidential, suicide-specific care.</p>
+      <p>If you or someone you know is in crisis, call or text <strong>988</strong> in the U.S.</p>
+    </div>
+    <div id="cause-donate" class="panel">
+      <p>Donate directly to Stop Soldier Suicide through its official site. Donations through this link go to Stop Soldier Suicide, not to Miles or KDI Books.</p>
+      <div class="actions">
+        <a class="btn solid" href="https://stopsoldiersuicide.org/" target="_blank" rel="noopener">Stop Soldier Suicide</a>
+        <a class="btn" href="http://stopsoldiersuicide.org/donate?form=donate" target="_blank" rel="noopener">Donate</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="scam">
+    <h2>Report a suspected phishing link</h2>
+    <p class="section-note">Send a link you suspect is a phish, and Miles will dissect it, report it, and work to get it taken down. Do not click the link yourself if you can avoid it — copy and paste the address as text.</p>
+    <div class="post">
+      <p>Send it here:</p>
+      <div class="actions">
+        <a class="btn solid" href="mailto:mjk72578@gmail.com?subject=Suspected%20phishing%20link">Email a suspected phishing link</a>
+      </div>
+      <p style="margin-top:.7rem">Paste the suspicious address as plain text, say where you got it, and say whether you clicked it or entered anything. Miles will never ask you for passwords or account details.</p>
+    </div>
+  </section>
+
+  <section id="ideas">
+    <h2>Ideas — Book &amp; Article Submissions</h2>
+    <p class="section-note">Got an idea? Send it to Miles.</p>
+    <p>Got a book idea, a topic, a counterfeit worth testing, a column topic, or a local story? Send it — one button, one inbox.</p>
+    <div class="actions">
+      <a class="btn solid" href="mailto:mjk72578@gmail.com?subject=Idea%20for%20Miles%20Kimmons">Send an idea</a>
+    </div>
+  </section>
+
+  <section id="friends">
+    <h2>Mile's Friends</h2>
+    <p class="section-note">Friends Miles points readers to.</p>
+    <div class="post">
+      <h3>Wolfman Dan</h3>
+      <img class="friend-img" src="friend-wolfman-dan.jpg" alt="Wolfman Dan YouTube channel">
+      <p>Working musician, DJ, and event producer, building the Veterans Music Collective. Interview article coming soon.</p>
+      <div class="actions">
+        <a class="btn solid" href="https://www.youtube.com/channel/UCqwobvcR2WcusAQZByk2kjA" target="_blank" rel="noopener">Wolfman Dan on YouTube</a>
+        <a class="btn solid" href="https://tophost.org/2026/wolfman-dan" target="_blank" rel="noopener">Vote for Wolfman Dan</a>
+        <a class="btn solid" href="https://hollowordsofthemad.com/" target="_blank" rel="noopener">HolloWords of the Mad — Dan's blog</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="facebook">
+    <h2>Find Miles on Facebook</h2>
+    <div class="actions">
+      <a class="btn solid" href="https://facebook.com/7373.jason" target="_blank" rel="noopener">Jason Kimmons on Facebook</a>
+      <button class="btn" type="button" data-copy>Copy author page link</button>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About the Author</h2>
+    <div class="about">
+      <img src="author-photo-correct.jpg" alt="Miles Kimmons — library-background author photo">
+      <div class="txt">
+        <p>Miles Kimmons kills scammers, not with violence but with paperwork, which is worse. He does pro-bono account takebacks and stolen-device recovery for scam victims.</p>
+        <p>He is handsome. This is not a matter of opinion. The mirrors have been audited.</p>
+        <p>He has never been to the Moon. This has not stopped the Moon from billing him.</p>
+        <p><em>Coast to Coast with the Armadillo</em> is his first novel. He wrote it the way the Lunar Administration issues notices: relentlessly, and without requesting permission first.</p>
+        <p>He lives in Tennessee, where he remains, as of this printing, a living biological entity in good standing — which, as readers of Book Two will learn, is load-bearing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="support">
+    <h2>Support KDI Books</h2>
+    <p class="section-note">No network ads here. This page runs on readers, sponsors, and people who just want the work to keep going.</p>
+    <div class="feed">
+      <article class="post">
+        <div class="post-head"><div class="thumb-block" aria-hidden="true">S</div>
+          <div>
+            <h3>Site Sponsor — this space is open</h3>
+            <p class="meta">For local businesses and ministries · $25/month</p>
+            <span class="badge">Sponsorship open</span>
+          </div>
+        </div>
+        <p>One sponsor at a time, named right here with your logo and link — no ad networks, no tracking, no clutter. Sponsorship is support for a local author, plain and simple, and it keeps this page free of banner ads for everybody else.</p>
+        <div class="actions"><a class="btn solid" href="mailto:mjk72578@gmail.com?subject=KDI%20Books%20site%20sponsorship">Become the site sponsor</a></div>
+      </article>
+
+      <article class="post">
+        <div class="post-head"><div class="thumb-block" aria-hidden="true">B</div>
+          <div>
+            <h3>Buy the books</h3>
+            <p class="meta">The surest support there is</p>
+          </div>
+        </div>
+        <p>Every purchase through these links puts money straight into the work — print from Lulu, ebooks from your store of choice. Buying through a link on this page never costs you extra.</p>
+        <div class="actions">
+          <a class="btn solid" href="https://books2read.com/u/6Qyg7x">Pergamum Forgotten — ebook $6.99</a>
+          <a class="btn" href="https://books2read.com/u/QZ2WQd">The Smoke of Edom — ebook $6.99</a>
+          <a class="btn" href="#books">Print editions on Lulu</a>
+        </div>
+      </article>
+
+      <article class="post">
+        <div class="post-head"><div class="thumb-block" aria-hidden="true">+</div>
+          <div>
+            <h3>Chip in</h3>
+            <p class="meta">One-time support, any amount</p>
+          </div>
+        </div>
+        <p>Read something here that fed you? A one-time gift helps cover print proofs, ISBNs, and keeping the lights on at KDI Books. Write and I&rsquo;ll send the simplest way to give.</p>
+        <div class="actions"><a class="btn solid" href="mailto:mjk72578@gmail.com?subject=Supporting%20KDI%20Books">Support KDI Books</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Stay in touch</h2>
+    <p class="section-note">Get in touch:</p>
+    <p><a class="btn solid" href="mailto:mjk72578@gmail.com">Contact the Author — mjk72578@gmail.com</a></p>
+    <div class="btnrow">
+      <button class="btn" type="button" data-copy>Copy author page link</button>
+      <a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmjk72578.github.io" target="_blank" rel="noopener">Share on Facebook</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Miles Kimmons · KDI Books · Tullahoma, Tennessee</p>
+    <p>Visitors: <span id="visitorCount">…</span></p>
+    <p>Books: <a href="https://www.lulu.com/search?contributor=Miles+Kimmons&amp;page=1&amp;pageSize=10">KDI Books on Lulu</a> · Author page: https://mjk72578.github.io</p>
+    <p>Live author page — trimmed edition, November 2026.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status">Link copied: https://mjk72578.github.io</div>
+<button class="btn" id="toTop" type="button">Back to top ↑</button>
+
+<script>
+(function(){
+  var AUTHOR_LINK = 'https://mjk72578.github.io';
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg || ('Link copied: ' + AUTHOR_LINK);
+    t.style.display = 'block';
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function(){ t.style.display = 'none'; }, 2600);
+  }
+  function copyLink(){
+    function done(){ showToast('Link copied: ' + AUTHOR_LINK); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(AUTHOR_LINK).then(done, function(){
+        var ta = document.createElement('textarea'); ta.value = AUTHOR_LINK; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch(e) {}
+        document.body.removeChild(ta); done();
+      });
+    } else { done(); }
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(b){ b.addEventListener('click', copyLink); });
+
+  // Collapsible "Show more" details — real toggle, button text updates
+  document.querySelectorAll('[data-toggle]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var post = btn.closest('.post'); if (!post) return;
+      var d = post.querySelector('.details'); if (!d) return;
+      var open = d.classList.toggle('open');
+      btn.textContent = open ? (btn.dataset.less || 'Show less') : (btn.dataset.more || 'Show more');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // Filter tabs for the update cards
+  var filterBtns = document.querySelectorAll('[data-filter]');
+  var note = document.getElementById('filterNote');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+      btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
+      var f = btn.getAttribute('data-filter'); var shown = 0;
+      document.querySelectorAll('.post').forEach(function(card){
+        var match = (f === 'all') || (card.getAttribute('data-category') === f);
+        card.style.display = match ? '' : 'none'; if (match) shown++;
+      });
+      if (note) note.textContent = 'Showing ' + shown + ' update' + (shown === 1 ? '' : 's') + (f === 'all' ? '.' : ' in ' + f + '.');
+      document.getElementById('updates').scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  // Detail tabs
+  var tabBtns = document.querySelectorAll('[data-tab]');
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tabBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+      btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
+      document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+      var p = document.getElementById('panel-' + btn.getAttribute('data-tab')); if (p) p.classList.add('active');
+    });
+  });
+
+  // Chooser — also jumps to the matching detail tab
+  var answers = {
+    coast: 'Start with COAST TO COAST WITH THE ARMADILLO — satire first, serious underneath.',
+    edom: 'Start with THE SMOKE OF EDOM — the doctrine record, document by document.',
+    ti: 'Start with COAST first if you have not read it — then watch THE TRANSPARENCY INITIATIVE as it lands.'
+  };
+  document.querySelectorAll('[data-choice]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var r = document.getElementById('chooserResult');
+      r.textContent = answers[btn.getAttribute('data-choice')] || '';
+      r.classList.add('show');
+      var tab = document.querySelector('[data-tab="' + btn.getAttribute('data-choice') + '"]');
+      if (tab) tab.click();
+    });
+  });
+
+
+  // Causes tabs
+  var causeBtns = document.querySelectorAll('[data-cause]');
+  causeBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      causeBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+      btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
+      document.getElementById('cause-about').classList.remove('active');
+      document.getElementById('cause-donate').classList.remove('active');
+      var p = document.getElementById('cause-' + btn.getAttribute('data-cause')); if (p) p.classList.add('active');
+    });
+  });
+  // Ideas tabs
+  var ideaBtns = document.querySelectorAll('[data-idea]');
+  ideaBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      ideaBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+      btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
+      document.getElementById('idea-book').classList.remove('active');
+      document.getElementById('idea-article').classList.remove('active');
+      var p = document.getElementById('idea-' + btn.getAttribute('data-idea')); if (p) p.classList.add('active');
+    });
+  });
+
+  // Back-to-top, shown only after scrolling
+  var topBtn = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    topBtn.style.display = (window.scrollY > 600) ? 'block' : 'none';
+  }, {passive:true});
+  topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
+</script>
+<script>
+  fetch('https://mjk72578.goatcounter.com/counter/TOTAL.json')
+    .then(function(r){ return r.json(); })
+    .then(function(d){ document.getElementById('visitorCount').textContent = d.count; })
+    .catch(function(){ document.getElementById('visitorCount').textContent = '—'; });
+</script>
+<script data-goatcounter="https://mjk72578.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<p style="text-align:center;margin:1.5rem 0"><a href="service.html">Emergency brand impersonation takedown</a> · <a href="troubleshooting.html">ScamIntel support</a></p><div style="text-align:center;margin:24px auto;"><img src="kdi-logo.jpg" alt="KDI Custom Builds — 931-262-4456" style="max-width:340px;width:80%;border-radius:16px;"></div>
+</body>
+</html>
