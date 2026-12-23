@@ -1155,13 +1155,13 @@
       </a>
 
       <ul class="nav-links" aria-label="Primary navigation">
+        <li><a href="books.html">Books</a></li>
+        <li><a href="scamintel.html">ScamIntel</a></li>
         <li><a href="#workflow">Workflow</a></li>
         <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#books">Books</a></li>
-        <li><a href="https://mjk72578.github.io/kill-board.html" target="_blank" rel="noopener">Kill Board</a></li>
-        <li><a href="https://mjk72578.github.io/teardown.html" target="_blank" rel="noopener">Teardown</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="https://mjk72578.github.io/links.html" target="_blank" rel="noopener">All Links</a></li>
+        <li><a href="kill-board.html">Kill Board</a></li>
+        <li><a href="teardown.html">Teardown</a></li>
+        <li><a href="links.html">All Links</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -1175,7 +1175,8 @@
     <div class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
       <a href="#workflow">ScamIntel Workflow</a>
       <a href="#pricing">Pricing & Takedown Service</a>
-      <a href="#books">Books & Ebooks</a>
+      <a href="books.html">Books</a>
+      <a href="scamintel.html">ScamIntel</a>
       <a href="#report">Report a Phishing Link</a>
       <a href="#about">About Miles</a>
       <a href="https://mjk72578.github.io/kill-board.html" target="_blank" rel="noopener">Public Kill Board</a>
@@ -1205,10 +1206,10 @@
               <a class="btn btn-primary" href="https://www.agensi.io/skills/scamintel-defensive-email-phishing-triage" target="_blank" rel="noopener">
                 Get ScamIntel — $19.99
               </a>
-              <a class="btn btn-secondary" href="#pricing">
-                Takedown Service Tiers
+              <a class="btn btn-secondary" href="scamintel.html">
+                ScamIntel &amp; Takedown Service
               </a>
-              <a class="btn btn-secondary" href="#books">
+              <a class="btn btn-secondary" href="books.html">
                 Browse KDI Books
               </a>
             </div>
@@ -1919,6 +1920,7 @@
       const nextStepBtn = document.getElementById('nextStepBtn');
 
       function renderStep(idx) {
+        if (!stepBadge) return;
         currentStep = idx;
         const s = steps[idx];
         stepTabs.forEach((t, i) => {
@@ -1942,10 +1944,10 @@
       stepTabs.forEach(tab => {
         tab.addEventListener('click', () => renderStep(Number(tab.dataset.step)));
       });
-      prevStepBtn.addEventListener('click', () => {
+      if (prevStepBtn) prevStepBtn.addEventListener('click', () => {
         if (currentStep > 0) renderStep(currentStep - 1);
       });
-      nextStepBtn.addEventListener('click', () => {
+      if (nextStepBtn) nextStepBtn.addEventListener('click', () => {
         renderStep((currentStep + 1) % steps.length);
       });
       renderStep(0);
