@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="KDI Books">
+<rect width="1200" height="520" rx="36" fill="#101827"/>
+<g fill="none" stroke="#c9a227" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+<path d="M600 150 C500 95 390 85 285 115 L285 350 C390 320 500 330 600 385 C700 330 810 320 915 350 L915 115 C810 85 700 95 600 150 Z" fill="#f4ead2"/>
+<path d="M600 150 L600 385" stroke="#101827" stroke-width="10"/>
+<path d="M340 165 C430 145 510 155 560 185 M340 220 C430 200 510 210 560 240 M340 275 C430 255 510 265 560 295" stroke="#8a6d1f" stroke-width="9"/>
+<path d="M860 165 C770 145 690 155 640 185 M860 220 C770 200 690 210 640 240 M860 275 C770 255 690 265 640 295" stroke="#8a6d1f" stroke-width="9"/>
+<!-- eagle wing crest -->
+<path d="M600 55 L645 105 L600 88 L555 105 Z" fill="#c9a227" stroke="none"/>
+<path d="M470 92 C530 55 570 48 600 48 C630 48 670 55 730 92 C675 78 640 82 600 100 C560 82 525 78 470 92Z" fill="#c9a227" stroke="none"/>
+</g>
+<text x="600" y="455" text-anchor="middle" font-family="Georgia,serif" font-size="72" font-weight="700" letter-spacing="10" fill="#f4ead2">KDI BOOKS</text>
+<text x="600" y="498" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" letter-spacing="6" fill="#c9a227">MILES KIMMONS · TULLAHOMA, TENNESSEE</text>
+</svg>
