@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before You Install That Skill — SKILL.md Checklist | KDI Custom Builds</title>
+<meta name="description" content="Free one-page checklist for vetting a SKILL.md before installing an AI agent skill.">
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#101826;color:#f4f7fb;line-height:1.55}.wrap{max-width:760px;margin:auto;padding:32px 20px 56px}h1{line-height:1.15}a{color:#8ecbff}li{margin:14px 0}.card{background:#182437;border:1px solid #2b3d5c;border-radius:16px;padding:22px}.small{color:#b9c6d8}</style></head>
+<body><main class="wrap"><p><a href="links.html">← All links</a> · <a href="scamintel.html">ScamIntel</a></p>
+<h1>Before you install that skill</h1>
+<p>After the skills.sh LeaderboardCoup news — JFrog reported 9,100+ malicious AI agent skills removed — treat any AI skill like software you are about to run. No fear pitch. Just read first.</p>
+<div class="card"><ol>
+<li><strong>Read SKILL.md yourself</strong> — it is instructions to an agent with your permissions.</li>
+<li><strong>Red flags:</strong> curl/wget to unknown hosts, base64 blobs, “diagnostics” scripts, touching ~/.ssh, browser cookies, wallets, env vars, or disabling security tools.</li>
+<li><strong>Trending ≠ trusted:</strong> install counts can be faked — that is how LeaderboardCoup worked.</li>
+<li><strong>Prefer official orgs / pinned versions</strong> and read the repo history.</li>
+<li><strong>Sandbox first:</strong> throwaway VM/container, no real credentials.</li>
+<li><strong>Already installed a sketchy one?</strong> Remove it, rotate API tokens/passwords, sign out sessions, check startup/persistence, watch wallet approvals.</li>
+<li><strong>Offline tools don't phone home</strong> — if a tool needs your inbox/creds to “protect” you, ask why.</li>
+</ol></div>
+<h2>What happened, plain</h2>
+<p>Attackers flooded the directory with thousands of fake AI skills, faked the install counts so they ranked top, and hid credential-stealing scripts behind “diagnostics.” JFrog found 9,100+; they have been removed, variants keep coming.</p>
+<p>Three tells in any SKILL.md: it pulls external scripts, it touches credentials/cookies/wallets, it phones home.</p>
+<p>ScamIntel runs offline-by-default for the same reason: it reads a raw .eml locally and drafts abuse reports for you to review and send. It does not scan your inbox and does not guarantee takedown. <a href="https://www.agensi.io/skills/scamintel-defensive-email-phishing-triage">ScamIntel on Agensi</a></p>
+<p class="small">KDI Custom Builds · <a href="https://mjk72578.github.io/links.html">mjk72578.github.io/links.html</a></p>
+</main></body></html>
