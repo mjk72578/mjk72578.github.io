@@ -131,7 +131,7 @@
   <div class="kb-hero">
     <p class="eyebrow">Anti-phishing work</p>
     <h1>Scam Kill Board — Public Edition</h1>
-    <p class="byline"><strong>By Miles Kimmons</strong> · Updated December 22, 2026 · Board data as of December 21, 2026; live/dead recheck as of December 20, 2026</p>
+    <p class="byline"><strong>By Miles Kimmons</strong> · Updated December 25, 2026 · Board data as of December 21, 2026; live/dead recheck as of December 20, 2026</p>
     <p class="lede">A running public record of phishing and smishing lures caught, reported, and — where the evidence supports it — confirmed dead. This is a sanitized edition: live lure addresses, pending-report details, and personal data are withheld (see <a href="#withheld">“What this page does not show”</a>). Dead domains are listed defanged, with <code>[.]</code> in place of each dot, so nothing here is clickable.</p>
   </div>
 
@@ -143,7 +143,7 @@
     <div class="stat good"><span class="n">5</span><span class="l">Confirmed suspended (registrar hold)</span></div>
     <div class="stat good"><span class="n">13</span><span class="l">Dead / unregistered at recheck</span></div>
     <div class="stat warn"><span class="n">11</span><span class="l">Still live at recheck (names withheld)</span></div>
-    <div class="stat hot"><span class="n">14 of 15</span><span class="l">Unique cloud-storage claim pages still live</span></div>
+    <div class="stat good"><span class="n">1 dead</span><span class="l">Of 15 unique cloud-storage claim pages at recheck</span></div>
     <div class="stat"><span class="n">27</span><span class="l">Campaign sections tracked</span></div>
   </div>
   <div class="tablewrap">
@@ -179,7 +179,7 @@
     <li><strong>17 indeterminate</strong> — mostly domains still registered whose specific sending host has no address record (the claim page lives elsewhere), hosts that timed out from the checking vantage point, or abused legitimate infrastructure. Indeterminate is not called dead.</li>
     <li><strong>11 still live and 1 edge-blocked</strong> — counted here, named nowhere on this page. Publishing a live lure address would only send it traffic.</li>
   </ul>
-  <p>Claim pages are the weak point. Of 38 rechecked rows with a claim page on abused cloud storage, 35 still returned a live page on December 20; by unique claim object, 14 of 15 were still live despite repeated abuse reports to the storage provider. One claim object had gone to a 404 after November reports (removed or expired; cause not proven), and one image-hosting account used for a claim page was disabled by the provider the day after it was reported, with its page returning 403 at recheck.</p>
+  <p>Claim pages are the weak point, but they are not untouched: <strong>one of 15 unique cloud-storage claim objects was dead at recheck</strong>, returning 404 after November reports (removed or expired; cause not proven). The other 14 were still live despite repeated abuse reports to the storage provider, and 35 of 38 rechecked rows with a claim page on abused cloud storage still returned a live page on December 20. Separately, one image-hosting account used for a claim page was disabled by the provider the day after it was reported, with its page returning 403 at recheck.</p>
 </section>
 
 <section aria-labelledby="families">
@@ -227,7 +227,7 @@
     <li>Email abuse reports work at some registrars and hosts; others are form-only, and at least one registrar replied that email reports are no longer accepted and directed the report to its web form. Form-only routes are slower and are where filings stall.</li>
     <li>The clearest wins are registrar holds: 5 confirmed suspensions at recheck, three of which had not been previously recorded as confirmed. No registrar confirmation was received for those three, so the hold is reported as observed fact, not as a credited takedown.</li>
     <li>Abused legitimate infrastructure (a real company’s sending domain, an ISP mailbox, a university mailbox) is reported to the provider for account action, not treated as a domain to kill — those rows land in “indeterminate” by design.</li>
-    <li>Claim-page hosting is the slowest surface: as noted above, 14 of 15 unique cloud-storage claim objects were still live at recheck despite repeated reports. Killing the sender domain does not kill the page the victim actually lands on.</li>
+    <li>Claim-page hosting is the slowest surface: as noted above, one of 15 unique cloud-storage claim objects was dead at recheck, while 14 remained live despite repeated reports. Killing the sender domain does not kill the page the victim actually lands on.</li>
   </ul>
 </section>
 
